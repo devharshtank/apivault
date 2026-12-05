@@ -1,0 +1,112 @@
+import json
+
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.database import get_db
+
+from app.models.request import SavedRequest
+from app.schemas.saved_request import (
+    SavedRequestCreate,
+    SavedRequestUpdate,
+    SavedRequestResponse,
+)
+
+router = APIRouter(
+    prefix = "/api/v1/saved-requests",
+    tags=["Saved Requets"]
+)
+
+def serialize_request(request):
+    return{
+        "id": request.id,
+        "name": request.name,
+        "method": request.method,
+        "url": request.url,
+        "headers": json.loads(request.headers or "{}"),
+        "params": json.loads(request.params or "{}"),
+        "body": json.loads(request.body) if request.body else None,
+        "created_at": request.created_at,
+    }
+
+# CREATE
+@router.post("/", response_model = SavedRequestResponse)
+def create_request(
+    payload: SavedRequestCreate,
+    db: Session = Depends(get_db)):
+
+    new_request = SavedRequest(
+        name=payload.name,
+        method=payload.method,
+        url=payload.url,
+        headers=json.dumps(payload.headers),
+        params=json.dumps(payload.params),
+        body=json.dumps(payload.body) if payload.body is not None else None,
+    )
+
+    db.add(new_request)
+    db.commit()
+    db.refresh(new_request)
+
+    return serialize_request(new_request)
+
+# READ ALL
+@router.get("/", response_model = list[SavedRequestResponse])
+def get_requests(db: Session = Depends(get_db)):
+    requests = db.query(SavedRequest).order_by(
+        SavedRequest.id.desc()
+    ).all()
+
+
+    return [serialize_request(r) for r in requests]
+
+# READ ONE
+@router.get("/{request_id}", response_model=SavedRequestResponse)
+def get_request(request_id: int, db: Session = Depends(get_db)):
+    request = db.query(SavedRequest).filter(
+        SavedRequest.id == request_id
+    ).first()
+
+    if not request:
+        raise HTTPException(status_code=404, detail="Request not found")
+
+    return serialize_request(request)
+
+#UPDATE
+@router.post("/{request_id}", response_model=SavedRequestResponse)
+def update_request(request_id:int,payload: SavedRequestUpdate, db:Session = Depends(get_db)):
+    request = db.query(SavedRequest).filter(
+        SavedRequest.id == request_id
+    ).first()
+
+    if not request:
+        raise HTTPException(status_code=404, detail="Request not found")
+
+    updates = payload.model_dump(exclude_unset=True)
+
+    for field, value in updates.items():
+        if field in {"headers", "params", "body"}:
+            value = json.dumps(value) if value is not None else None
+        
+        setattr(request,field,value)
+    
+    db.commit()
+    db.refresh(request)
+
+    return serialize_request(request)
+
+# DELETE
+@router.delete("/{request_id}")
+def delete_request(request_id: int, db: Session = Depends(get_db)):
+    request = db.query(SavedRequest).filter(
+        SavedRequest.id == request_id
+    ).first()
+
+    if not request:
+        raise HTTPException(status_code=404, detail="Request not found")
+
+    db.delete(request)
+    db.commit()
+
+    return {"message": "Request deleted successfully"} 
+
