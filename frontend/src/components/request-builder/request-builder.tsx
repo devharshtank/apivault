@@ -1,0 +1,88 @@
+"use client";
+
+import { useState } from "react";
+
+import { AuthPanel } from "@/components/request-builder/auth-panel";
+import { BodyEditor } from "@/components/request-builder/body-editor";
+import { KeyValueEditor } from "@/components/request-builder/key-value-editor";
+import { RequestToolbar } from "@/components/request-builder/request-toolbar";
+import { VariableHints } from "@/components/request-builder/variable-hints";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { rowsToMap } from "@/features/requests/draft";
+import { useWorkspace } from "@/features/requests/workspace-context";
+
+type TabId = "params" | "headers" | "body" | "auth";
+
+function Count({ value }: { value: number | string }) {
+  return (
+    <span className="rounded-full bg-primary-soft px-1.5 font-mono text-[10px] leading-4 text-primary-hover">
+      {value}
+    </span>
+  );
+}
+
+export function RequestBuilder() {
+  const { draft, patchDraft } = useWorkspace();
+  const [tab, setTab] = useState<TabId>("params");
+
+  const paramCount = Object.keys(rowsToMap(draft.params)).length;
+  const headerCount = Object.keys(rowsToMap(draft.headers)).length;
+
+  return (
+    <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+      <RequestToolbar />
+      <VariableHints draft={draft} />
+
+      <Tabs
+        value={tab}
+        onValueChange={(next) => setTab(next as TabId)}
+        aria-label="Request configuration"
+        className="min-h-0 flex-1 gap-3"
+      >
+        <TabsList variant="line" className="h-9 w-full justify-start border-b">
+          <TabsTrigger value="params" className="flex-none px-3">
+            Params {paramCount > 0 ? <Count value={paramCount} /> : null}
+          </TabsTrigger>
+          <TabsTrigger value="headers" className="flex-none px-3">
+            Headers {headerCount > 0 ? <Count value={headerCount} /> : null}
+          </TabsTrigger>
+          <TabsTrigger value="body" className="flex-none px-3">
+            Body {draft.bodyText.trim() ? <Count value="•" /> : null}
+          </TabsTrigger>
+          <TabsTrigger value="auth" className="flex-none px-3">
+            Auth
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="params">
+          <KeyValueEditor
+            rows={draft.params}
+            onChange={(params) => patchDraft({ params })}
+            noun="parameter"
+            keyPlaceholder="Query parameter"
+            valuePlaceholder="Value"
+          />
+        </TabsContent>
+        <TabsContent value="headers">
+          <KeyValueEditor
+            rows={draft.headers}
+            onChange={(headers) => patchDraft({ headers })}
+            noun="header"
+            keyPlaceholder="Header name"
+            valuePlaceholder="Value"
+          />
+        </TabsContent>
+        <TabsContent value="body" className="min-h-72">
+          <BodyEditor
+            value={draft.bodyText}
+            onChange={(bodyText) => patchDraft({ bodyText })}
+            disabledReason="The backend only accepts JSON object bodies for now."
+          />
+        </TabsContent>
+        <TabsContent value="auth">
+          <AuthPanel />
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}
