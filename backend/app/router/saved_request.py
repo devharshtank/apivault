@@ -1,11 +1,12 @@
+
 import json
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.database import get_db
-
 from app.models.request import SavedRequest
+from app.models.collections import Collection
 from app.schemas.saved_request import (
     SavedRequestCreate,
     SavedRequestUpdate,
@@ -13,12 +14,13 @@ from app.schemas.saved_request import (
 )
 
 router = APIRouter(
-    prefix = "/api/v1/saved-requests",
-    tags=["Saved Requets"]
+    prefix="/api/v1/saved-requests",
+    tags=["Saved Requests"]
 )
 
+
 def serialize_request(request):
-    return{
+    return {
         "id": request.id,
         "name": request.name,
         "method": request.method,
@@ -26,14 +28,28 @@ def serialize_request(request):
         "headers": json.loads(request.headers or "{}"),
         "params": json.loads(request.params or "{}"),
         "body": json.loads(request.body) if request.body else None,
+        "collection_id": request.collection_id,
         "created_at": request.created_at,
     }
 
+
 # CREATE
-@router.post("/", response_model = SavedRequestResponse)
+@router.post("/", response_model=SavedRequestResponse)
 def create_request(
     payload: SavedRequestCreate,
-    db: Session = Depends(get_db)):
+    db: Session = Depends(get_db)
+):
+    # Validate collection if provided
+    if payload.collection_id is not None:
+        collection = db.query(Collection).filter(
+            Collection.id == payload.collection_id
+        ).first()
+
+        if not collection:
+            raise HTTPException(
+                status_code=404,
+                detail="Collection not found"
+            )
 
     new_request = SavedRequest(
         name=payload.name,
@@ -42,6 +58,7 @@ def create_request(
         headers=json.dumps(payload.headers),
         params=json.dumps(payload.params),
         body=json.dumps(payload.body) if payload.body is not None else None,
+        collection_id=payload.collection_id,
     )
 
     db.add(new_request)
@@ -50,63 +67,96 @@ def create_request(
 
     return serialize_request(new_request)
 
+
 # READ ALL
-@router.get("/", response_model = list[SavedRequestResponse])
+@router.get("/", response_model=list[SavedRequestResponse])
 def get_requests(db: Session = Depends(get_db)):
     requests = db.query(SavedRequest).order_by(
         SavedRequest.id.desc()
     ).all()
 
-
     return [serialize_request(r) for r in requests]
+
 
 # READ ONE
 @router.get("/{request_id}", response_model=SavedRequestResponse)
-def get_request(request_id: int, db: Session = Depends(get_db)):
+def get_request(
+    request_id: int,
+    db: Session = Depends(get_db)
+):
     request = db.query(SavedRequest).filter(
         SavedRequest.id == request_id
     ).first()
 
     if not request:
-        raise HTTPException(status_code=404, detail="Request not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Request not found"
+        )
 
     return serialize_request(request)
 
-#UPDATE
-@router.post("/{request_id}", response_model=SavedRequestResponse)
-def update_request(request_id:int,payload: SavedRequestUpdate, db:Session = Depends(get_db)):
+
+# UPDATE
+@router.put("/{request_id}", response_model=SavedRequestResponse)
+def update_request(
+    request_id: int,
+    payload: SavedRequestUpdate,
+    db: Session = Depends(get_db)
+):
     request = db.query(SavedRequest).filter(
         SavedRequest.id == request_id
     ).first()
 
     if not request:
-        raise HTTPException(status_code=404, detail="Request not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Request not found"
+        )
 
     updates = payload.model_dump(exclude_unset=True)
+
+    # Validate collection if it is being updated
+    if "collection_id" in updates and updates["collection_id"] is not None:
+        collection = db.query(Collection).filter(
+            Collection.id == updates["collection_id"]
+        ).first()
+
+        if not collection:
+            raise HTTPException(
+                status_code=404,
+                detail="Collection not found"
+            )
 
     for field, value in updates.items():
         if field in {"headers", "params", "body"}:
             value = json.dumps(value) if value is not None else None
-        
-        setattr(request,field,value)
-    
+
+        setattr(request, field, value)
+
     db.commit()
     db.refresh(request)
 
     return serialize_request(request)
 
+
 # DELETE
 @router.delete("/{request_id}")
-def delete_request(request_id: int, db: Session = Depends(get_db)):
+def delete_request(
+    request_id: int,
+    db: Session = Depends(get_db)
+):
     request = db.query(SavedRequest).filter(
         SavedRequest.id == request_id
     ).first()
 
     if not request:
-        raise HTTPException(status_code=404, detail="Request not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Request not found"
+        )
 
     db.delete(request)
     db.commit()
 
-    return {"message": "Request deleted successfully"} 
-
+    return {"message": "Request deleted successfully"}

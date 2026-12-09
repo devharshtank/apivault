@@ -1,5 +1,7 @@
 from sqlalchemy import Column, Integer, String, Text, DateTime
 from sqlalchemy.sql import func
+from sqlalchemy import ForeignKey
+from sqlalchemy.orm import relationship
 
 from app.database import Base
 
@@ -24,4 +26,15 @@ class SavedRequest(Base):
     created_at = Column(
         DateTime(timezone=True),
         server_default=func.now()
+    )
+
+    collection_id = Column(
+    Integer,
+    ForeignKey("collections.id"),
+    nullable=True
+    )
+
+    collection = relationship(
+    "Collection",
+    back_populates="requests"
     )

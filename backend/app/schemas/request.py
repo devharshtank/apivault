@@ -6,7 +6,8 @@ class APIRequest(BaseModel):
         default = "GET",
          pattern="^(GET|POST|PUT|PATCH|DELETE)$"
     )
-    url: HttpUrl
-    headers: dict[str,str] = Field(default_factory = dict)
-    params: dict[str,str] = Field(default_factory = dict)
-    body: dict[str,Any] | None = None
+    url: str
+    environment_id: int | None = None
+    headers: dict[str, str] = Field(default_factory=dict)
+    params: dict[str, str] = Field(default_factory=dict)
+    body: dict[str, Any] | None = None
