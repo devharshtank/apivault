@@ -103,12 +103,16 @@ export function CollectionTree({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <section aria-label="Collections" className="flex min-h-0 flex-1 flex-col">
       <div className="flex items-center justify-between px-3 pt-3 pb-1">
-        <SectionLabel>Collections</SectionLabel>
+        <SectionLabel tone="chrome">Collections</SectionLabel>
         <div className="flex gap-0.5">
-          <IconButton label="New request" onClick={startNewRequest}>
+          <IconButton label="New request" onClick={startNewRequest} className="text-chrome-muted hover:bg-white/15 hover:text-chrome-foreground">
             <FilePlus2 className="size-3.5" />
           </IconButton>
-          <IconButton label="New collection" onClick={() => setCreating((value) => !value)}>
+          <IconButton
+            label="New collection"
+            onClick={() => setCreating((value) => !value)}
+            className="text-chrome-muted hover:bg-white/15 hover:text-chrome-foreground"
+          >
             <FolderPlus className="size-3.5" />
           </IconButton>
         </div>
@@ -131,7 +135,7 @@ export function CollectionTree({ onNavigate }: { onNavigate?: () => void }) {
             placeholder="Collection name, then Enter"
             aria-label="New collection name"
             disabled={createCollection.isPending}
-            className="h-8 w-full rounded-md border border-border-strong bg-surface px-2 text-sm placeholder:text-subtle"
+            className="h-8 w-full rounded-md border border-white/30 bg-white/10 px-2 text-sm text-chrome-foreground placeholder:text-chrome-muted focus:border-highlight focus:outline-none"
           />
         </form>
       ) : null}
@@ -139,13 +143,13 @@ export function CollectionTree({ onNavigate }: { onNavigate?: () => void }) {
       <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-3">
         {isLoading ? (
           <div className="space-y-2 px-2 pt-2">
-            <Skeleton className="h-5 w-3/4" />
-            <Skeleton className="h-5 w-1/2" />
-            <Skeleton className="h-5 w-2/3" />
+            <Skeleton className="h-5 w-3/4 bg-white/15" />
+            <Skeleton className="h-5 w-1/2 bg-white/15" />
+            <Skeleton className="h-5 w-2/3 bg-white/15" />
           </div>
         ) : error ? (
           <ErrorState
-            className="m-1.5"
+            className="m-1.5 bg-surface"
             message={error.message}
             onRetry={() => {
               void collections.refetch();
@@ -154,6 +158,7 @@ export function CollectionTree({ onNavigate }: { onNavigate?: () => void }) {
           />
         ) : isEmpty ? (
           <EmptyState
+            tone="chrome"
             title="Nothing saved yet"
             description="Create a collection, then save a request into it."
           />
@@ -189,7 +194,7 @@ export function CollectionTree({ onNavigate }: { onNavigate?: () => void }) {
                     />
                   ))}
                   {requests.length === 0 ? (
-                    <li className="px-2 py-1 text-xs text-subtle">No requests yet</li>
+                    <li className="px-2 py-1 text-xs text-chrome-muted/80">No requests yet</li>
                   ) : null}
                 </Group>
               );
@@ -256,25 +261,25 @@ function Group({
 }) {
   return (
     <li>
-      <div className="group/row flex items-center rounded-md hover:bg-surface-muted">
+      <div className="group/row flex items-center rounded-md hover:bg-white/10">
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={expanded}
-          className="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-1.5 text-left text-sm font-medium"
+          className="flex min-w-0 flex-1 items-center gap-1.5 px-2 py-1.5 text-left text-sm font-medium text-chrome-foreground"
         >
           <ChevronRight
             aria-hidden
-            className={cn("size-3.5 shrink-0 text-subtle transition-transform duration-150", expanded && "rotate-90")}
+            className={cn("size-3.5 shrink-0 text-chrome-muted transition-transform duration-150", expanded && "rotate-90")}
           />
           <span className="truncate">{label}</span>
-          <span className="ml-auto font-mono text-[10px] text-subtle">{count}</span>
+          <span className="ml-auto text-xs text-chrome-muted">{count}</span>
         </button>
         {onDelete ? (
           <IconButton
             label={`Delete collection ${label}`}
             onClick={onDelete}
-            className="mr-1 opacity-0 transition-opacity group-focus-within/row:opacity-100 group-hover/row:opacity-100"
+            className="mr-1 text-chrome-muted opacity-0 transition-opacity hover:bg-white/15 hover:text-chrome-foreground group-focus-within/row:opacity-100 group-hover/row:opacity-100"
           >
             <Trash2 className="size-3.5" />
           </IconButton>
@@ -306,23 +311,25 @@ function RequestRow({
   onDelete: () => void;
 }) {
   return (
-    <li className="group/row flex items-center rounded-md hover:bg-surface-muted">
+    <li className="group/row relative flex items-center rounded-md hover:bg-white/10">
       <button
         type="button"
         onClick={onOpen}
         aria-current={active ? "true" : undefined}
         className={cn(
           "flex min-w-0 flex-1 items-center gap-1.5 rounded-md px-2 py-1.5 text-left text-[13px]",
-          active ? "bg-primary-soft text-foreground" : "text-muted-foreground",
+          active
+            ? "bg-white/15 text-chrome-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r before:bg-highlight before:content-['']"
+            : "text-chrome-muted hover:text-chrome-foreground",
         )}
       >
-        <MethodTag method={request.method} />
+        <MethodTag method={request.method} onDark />
         <span className="truncate">{request.name}</span>
       </button>
       <IconButton
         label={`Delete request ${request.name}`}
         onClick={onDelete}
-        className="mr-1 opacity-0 transition-opacity group-focus-within/row:opacity-100 group-hover/row:opacity-100"
+        className="mr-1 text-chrome-muted opacity-0 transition-opacity hover:bg-white/15 hover:text-chrome-foreground group-focus-within/row:opacity-100 group-hover/row:opacity-100"
       >
         <Trash2 className="size-3.5" />
       </IconButton>

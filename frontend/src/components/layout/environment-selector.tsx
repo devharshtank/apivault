@@ -21,15 +21,16 @@ export function EnvironmentSelector() {
 
   return (
     <div className="flex items-center gap-1">
-      <span className="hidden font-mono text-[10px] tracking-[0.14em] text-subtle uppercase sm:inline">
-        Env
-      </span>
       <Select
         value={activeId === null ? NONE : String(activeId)}
         disabled={isPending || isError}
         onValueChange={(value) => setActiveId(value === NONE ? null : Number(value))}
       >
-        <SelectTrigger size="sm" aria-label="Active environment" className="w-40 text-xs">
+        <SelectTrigger
+          size="sm"
+          aria-label="Active environment"
+          className="w-44 border-white/25 bg-white/10 text-[13px] text-chrome-foreground hover:bg-white/15 data-placeholder:text-chrome-muted dark:bg-white/10 [&_svg]:text-chrome-muted"
+        >
           <SelectValue placeholder={isError ? "Unavailable" : "Loading…"} />
         </SelectTrigger>
         <SelectContent align="end">
@@ -41,7 +42,12 @@ export function EnvironmentSelector() {
           ))}
         </SelectContent>
       </Select>
-      <Button asChild variant="ghost" size="icon-sm">
+      <Button
+        asChild
+        variant="ghost"
+        size="icon-sm"
+        className="text-chrome-foreground hover:bg-white/15 hover:text-chrome-foreground"
+      >
         <Link href="/environments" aria-label="Manage environments" title="Manage environments">
           <Settings2 />
         </Link>

@@ -1,3 +1,5 @@
+import { clearToken, getToken, notifySessionExpired } from "@/lib/auth-token";
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -47,17 +49,29 @@ async function readErrorMessage(res: Response): Promise<string> {
   }
 }
 
+interface RequestOptions {
+  /** Attach the access token. Set to false for login and registration. */
+  auth?: boolean;
+}
+
 async function request<T>(
   path: string,
   method: string,
   body?: unknown,
+  { auth = true }: RequestOptions = {},
 ): Promise<T> {
   const base = baseUrl();
+  const token = auth ? getToken() : null;
+
+  const headers: Record<string, string> = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+
   let res: Response;
   try {
     res = await fetch(`${base}${path}`, {
       method,
-      headers: body === undefined ? undefined : { "Content-Type": "application/json" },
+      headers,
       body: body === undefined ? undefined : JSON.stringify(body),
     });
   } catch {
@@ -68,6 +82,12 @@ async function request<T>(
   }
 
   if (!res.ok) {
+    // The server refused a token we sent, so it is no longer usable. Clearing it
+    // signs the user out; a 401 on login (wrong password) sends no token.
+    if (res.status === 401 && token) {
+      clearToken();
+      notifySessionExpired();
+    }
     throw new ApiError(await readErrorMessage(res), res.status);
   }
 
@@ -77,7 +97,8 @@ async function request<T>(
 
 export const api = {
   get: <T>(path: string) => request<T>(path, "GET"),
-  post: <T>(path: string, body?: unknown) => request<T>(path, "POST", body ?? {}),
+  post: <T>(path: string, body?: unknown, options?: RequestOptions) =>
+    request<T>(path, "POST", body ?? {}, options),
   put: <T>(path: string, body: unknown) => request<T>(path, "PUT", body),
   delete: <T>(path: string) => request<T>(path, "DELETE"),
 };

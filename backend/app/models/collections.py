@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, DateTime
+from sqlalchemy import Column, ForeignKey, Integer, String, DateTime
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
@@ -21,4 +21,16 @@ class Collection(Base):
         "SavedRequest",
         back_populates="collection",
         cascade="all, delete-orphan"
+    )
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    user = relationship(
+        "User",
+        back_populates="collections"
     )

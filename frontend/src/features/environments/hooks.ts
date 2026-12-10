@@ -7,6 +7,8 @@ import { queryKeys } from "@/lib/query-keys";
 import type { EnvironmentInput } from "@/types/api";
 import { environmentsApi } from "./api";
 
+export const ACTIVE_ENVIRONMENT_KEY = "apivault.activeEnvironment";
+
 export function useEnvironments() {
   return useQuery({
     queryKey: queryKeys.environments,
@@ -49,7 +51,7 @@ export function useDeleteEnvironment() {
 export function useActiveEnvironment() {
   const { data: environments } = useEnvironments();
   const [storedId, setStoredId] = useLocalStorage<number | null>(
-    "apivault.activeEnvironment",
+    ACTIVE_ENVIRONMENT_KEY,
     null,
   );
   const active =

@@ -33,7 +33,7 @@ export function VariableHints({ draft }: { draft: RequestDraft }) {
             title={defined ? "Defined in the active environment" : "Not defined, will be sent as written"}
             className={cn(
               "rounded px-1.5 py-0.5 font-mono",
-              defined ? "bg-primary-soft text-method-get" : "bg-highlight/15 text-method-patch",
+              defined ? "bg-primary-soft text-method-get" : "bg-warning/15 text-method-post",
             )}
           >
             {`{{${name}}}`}

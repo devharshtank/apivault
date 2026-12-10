@@ -9,17 +9,27 @@ export function EmptyState({
   title,
   description,
   action,
+  tone = "light",
   className,
 }: {
   title: string;
   description?: string;
   action?: ReactNode;
+  /** "chrome" for the cobalt rail. */
+  tone?: "light" | "chrome";
   className?: string;
 }) {
+  const chrome = tone === "chrome";
   return (
     <div className={cn("flex flex-col items-start gap-1 px-1 py-4", className)}>
-      <p className="font-serif text-xl text-foreground">{title}</p>
-      {description ? <p className="max-w-sm text-sm text-muted-foreground">{description}</p> : null}
+      <p className={cn("font-display text-xl", chrome ? "text-chrome-foreground" : "text-foreground")}>
+        {title}
+      </p>
+      {description ? (
+        <p className={cn("max-w-sm text-sm", chrome ? "text-chrome-muted" : "text-muted-foreground")}>
+          {description}
+        </p>
+      ) : null}
       {action ? <div className="mt-2">{action}</div> : null}
     </div>
   );
@@ -49,11 +59,21 @@ export function ErrorState({
   );
 }
 
-export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
+/** Section title: sentence case, no decoration. */
+export function SectionLabel({
+  children,
+  tone = "light",
+  className,
+}: {
+  children: ReactNode;
+  tone?: "light" | "chrome";
+  className?: string;
+}) {
   return (
     <h2
       className={cn(
-        "font-mono text-[10px] font-medium tracking-[0.14em] text-subtle uppercase",
+        "text-sm font-semibold",
+        tone === "chrome" ? "text-chrome-foreground" : "text-foreground",
         className,
       )}
     >

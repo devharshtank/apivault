@@ -32,7 +32,7 @@ import { useWorkspace } from "@/features/requests/workspace-context";
 import { cn, formatMs, formatRelative, formatTimestamp } from "@/lib/utils";
 import { HTTP_METHODS, type HistoryEntry } from "@/types/api";
 
-const HEAD = "h-9 font-mono text-[10px] font-normal tracking-[0.14em] text-subtle uppercase";
+const HEAD = "h-9 text-xs font-medium text-muted-foreground";
 const ALL = "all";
 const STATUS_FILTERS = [
   { value: ALL, label: "Any status" },
@@ -89,7 +89,7 @@ export function HistoryView() {
     <div className="flex min-h-0 flex-1 flex-col">
       <div className="flex flex-wrap items-end justify-between gap-3 px-4 pt-6 pb-5 md:px-6">
         <div>
-          <h1 className="font-serif text-3xl leading-tight">Request history</h1>
+          <h1 className="font-display text-3xl leading-tight">Request history</h1>
           <p className="text-sm text-muted-foreground">
             Method, URL, status and timing of every request you have sent.
           </p>

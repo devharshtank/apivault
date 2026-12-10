@@ -34,7 +34,7 @@ export function ConfirmDialog({
     <AlertDialog open={open} onOpenChange={(next) => !next && onClose()}>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle className="font-serif text-2xl font-normal">{title}</AlertDialogTitle>
+          <AlertDialogTitle className="font-display text-2xl">{title}</AlertDialogTitle>
           <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

@@ -101,7 +101,7 @@ export function EnvironmentManager() {
                     )}
                   >
                     <span className="truncate">{environment.name}</span>
-                    <span className="font-mono text-[10px] text-subtle">
+                    <span className="text-xs text-subtle">
                       {Object.keys(environment.variables).length}
                     </span>
                   </button>
@@ -201,7 +201,7 @@ function EnvironmentEditor({ environment }: { environment: Environment }) {
             value={name}
             onChange={(event) => setName(event.target.value)}
             maxLength={100}
-            className="font-serif text-xl md:text-xl"
+            className="font-display text-xl md:text-xl"
           />
         </div>
         <Button onClick={save} disabled={!dirty || update.isPending}>
@@ -220,7 +220,7 @@ function EnvironmentEditor({ environment }: { environment: Environment }) {
           </p>
         </div>
 
-        <div className="grid grid-cols-[1fr_1.4fr_auto] items-center gap-1 border-b px-1 pb-1.5 font-mono text-[10px] tracking-[0.14em] text-subtle uppercase">
+        <div className="grid grid-cols-[1fr_1.4fr_auto] items-center gap-1 border-b px-1 pb-1.5 text-xs font-medium text-muted-foreground">
           <span className="pl-2">Variable</span>
           <span className="pl-2">Value</span>
           <span className="w-[4.5rem]" />

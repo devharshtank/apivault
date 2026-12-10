@@ -5,7 +5,6 @@ import { Loader2, Search } from "lucide-react";
 
 import { CopyButton } from "@/components/shared/copy-button";
 import { ErrorState } from "@/components/shared/states";
-import { StatusPill } from "@/components/shared/badges";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -13,8 +12,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Highlight, JsonViewer } from "@/components/response-viewer/json-viewer";
 import { ResponseHeaders } from "@/components/response-viewer/response-headers";
 import { parseCookies, ResponseCookies } from "@/components/response-viewer/response-cookies";
+import { useHistory } from "@/features/history/hooks";
 import { useWorkspace } from "@/features/requests/workspace-context";
-import { formatBytes, formatMs } from "@/lib/utils";
+import { cn, formatBytes, formatMs } from "@/lib/utils";
 import type { SendResult } from "@/types/api";
 
 type ViewMode = "pretty" | "raw";
@@ -48,7 +48,7 @@ export function ResponseInspector() {
 function Empty() {
   return (
     <div className="flex flex-1 flex-col justify-center p-8">
-      <p className="font-serif text-3xl leading-tight text-band-foreground">
+      <p className="font-display text-3xl leading-tight text-band-foreground">
         Your response will appear here.
       </p>
       <p className="mt-2 max-w-xs text-sm text-band-secondary">
@@ -79,19 +79,7 @@ function Result({ result }: { result: SendResult }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-band-border px-4 py-3">
-        <StatusPill status={result.status_code} label={result.status_text} />
-        <dl className="flex items-center gap-4 font-mono text-xs text-band-secondary">
-          <div className="flex gap-1.5">
-            <dt className="sr-only">Time</dt>
-            <dd>{formatMs(result.time_ms)}</dd>
-          </div>
-          <div className="flex gap-1.5">
-            <dt className="sr-only">Size</dt>
-            <dd>{formatBytes(result.size_bytes)}</dd>
-          </div>
-        </dl>
-      </div>
+      <ReceiptBand result={result} />
 
       <Tabs value={tab} onValueChange={setTab} className="min-h-0 flex-1 gap-0">
         <TabsList variant="line" className="h-9 w-full justify-start rounded-none border-b border-band-border px-2">
@@ -100,14 +88,14 @@ function Result({ result }: { result: SendResult }) {
           </TabsTrigger>
           <TabsTrigger value="headers" className={TRIGGER_CLASS}>
             Headers
-            <span className="rounded-full bg-band-surface px-1.5 font-mono text-[10px] leading-4">
+            <span className="rounded-full bg-band-surface px-1.5 text-[11px] leading-4 tabular-nums">
               {headerCount}
             </span>
           </TabsTrigger>
           <TabsTrigger value="cookies" className={TRIGGER_CLASS}>
             Cookies
             {cookies.length > 0 ? (
-              <span className="rounded-full bg-band-surface px-1.5 font-mono text-[10px] leading-4">
+              <span className="rounded-full bg-band-surface px-1.5 text-[11px] leading-4 tabular-nums">
                 {cookies.length}
               </span>
             ) : null}
@@ -125,6 +113,102 @@ function Result({ result }: { result: SendResult }) {
         </TabsContent>
       </Tabs>
     </>
+  );
+}
+
+const NUMERAL_TONE = {
+  ok: "text-status-ok-dark",
+  redirect: "text-status-redirect-dark",
+  client: "text-status-client-dark",
+  server: "text-status-server-dark",
+} as const;
+
+function statusClass(status: number | null): keyof typeof NUMERAL_TONE {
+  if (status !== null && status >= 500) return "server";
+  if (status !== null && status >= 400) return "client";
+  if (status !== null && status >= 300) return "redirect";
+  return "ok";
+}
+
+/** The response, printed once when it arrives: status numeral, timing and size. */
+function ReceiptBand({ result }: { result: SendResult }) {
+  return (
+    <div className="animate-print border-b border-band-border px-5 pt-4 pb-3">
+      <div className="flex items-end justify-between gap-4">
+        <p className="flex items-baseline gap-2.5">
+          <span
+            className={cn(
+              "font-display text-4xl leading-none tabular-nums",
+              NUMERAL_TONE[statusClass(result.status_code)],
+            )}
+          >
+            {result.status_code}
+          </span>
+          <span className="text-base text-band-foreground">{result.status_text}</span>
+        </p>
+        <dl className="flex gap-6 text-right">
+          <div className="flex flex-col">
+            <dt className="order-2 text-xs text-band-secondary">Time</dt>
+            <dd className="order-1 font-display text-xl leading-none tabular-nums">
+              {formatMs(result.time_ms)}
+            </dd>
+          </div>
+          <div className="flex flex-col">
+            <dt className="order-2 text-xs text-band-secondary">Size</dt>
+            <dd className="order-1 font-display text-xl leading-none tabular-nums">
+              {formatBytes(result.size_bytes)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <LatencyStrip />
+    </div>
+  );
+}
+
+const STRIP_LENGTH = 24;
+
+/** Response time of your most recent requests; the newest bar is the brightest. */
+function LatencyStrip() {
+  const history = useHistory();
+  const entries = (history.data ?? [])
+    .filter((entry) => entry.time_ms !== null)
+    .slice(0, STRIP_LENGTH)
+    .reverse();
+  if (entries.length < 2) return null;
+
+  const slowest = Math.max(...entries.map((entry) => entry.time_ms ?? 0), 1);
+  const newest = entries[entries.length - 1];
+
+  return (
+    <figure className="mt-3">
+      <div
+        role="img"
+        aria-label={`Response time of your last ${entries.length} requests. The newest took ${formatMs(newest.time_ms ?? 0)}.`}
+        className="flex h-8 items-end gap-1"
+      >
+        {entries.map((entry, index) => {
+          const failed = entry.status_code === null || entry.status_code >= 400;
+          return (
+            <span
+              key={entry.id}
+              style={{ height: `${Math.max(10, ((entry.time_ms ?? 0) / slowest) * 100)}%` }}
+              className={cn(
+                "w-2 rounded-[2px]",
+                index === entries.length - 1
+                  ? "bg-band-foreground"
+                  : failed
+                    ? "bg-status-server-dark/80"
+                    : "bg-code-key/55",
+              )}
+            />
+          );
+        })}
+      </div>
+      <figcaption className="mt-1.5 text-xs text-band-secondary">
+        Response time, your last {entries.length} requests
+      </figcaption>
+    </figure>
   );
 }
 

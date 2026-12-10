@@ -23,16 +23,17 @@ interface NavItem {
 const TOP: NavItem[] = [{ label: "Overview", href: "/", icon: LayoutDashboard }];
 
 const BOTTOM: NavItem[] = [
-  { label: "Request History", href: "/history", icon: History },
+  { label: "Request history", href: "/history", icon: History },
   { label: "Environments", href: "/environments", icon: KeyRound },
-  { label: "API Documentation", icon: BookOpen },
+  { label: "API documentation", icon: BookOpen },
   { label: "Settings", icon: Settings },
 ];
 
+/** The left half of the cobalt frame. */
 export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <nav aria-label="Primary" className="flex h-full min-h-0 flex-col bg-background">
-      <ul className="px-1.5 pt-2">
+    <nav aria-label="Primary" className="flex h-full min-h-0 flex-col text-chrome-foreground">
+      <ul className="px-2 pt-1">
         {TOP.map((item) => (
           <NavLink key={item.label} item={item} onNavigate={onNavigate} />
         ))}
@@ -40,7 +41,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
       <CollectionTree onNavigate={onNavigate} />
 
-      <ul className="border-t border-border px-1.5 py-2">
+      <ul className="border-t border-white/15 px-2 py-2">
         {BOTTOM.map((item) => (
           <NavLink key={item.label} item={item} onNavigate={onNavigate} />
         ))}
@@ -52,19 +53,19 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void }) {
   const pathname = usePathname();
   const Icon = item.icon;
-  const base = "flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm";
+  const base = "relative flex items-center gap-2.5 rounded-md px-2.5 py-1.5 text-sm";
 
   if (!item.href) {
     return (
       <li>
         <span
           aria-disabled="true"
-          className={cn(base, "cursor-not-allowed text-subtle")}
+          className={cn(base, "cursor-not-allowed text-chrome-muted/60")}
           title="Not available yet"
         >
           <Icon className="size-4" aria-hidden />
           {item.label}
-          <span className="ml-auto font-mono text-[9px] tracking-wider uppercase">Soon</span>
+          <span className="ml-auto text-xs">Soon</span>
         </span>
       </li>
     );
@@ -81,8 +82,8 @@ function NavLink({ item, onNavigate }: { item: NavItem; onNavigate?: () => void 
           base,
           "transition-colors",
           active
-            ? "bg-primary-soft font-medium text-foreground"
-            : "text-muted-foreground hover:bg-surface-muted hover:text-foreground",
+            ? "bg-white/15 font-medium text-chrome-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r before:bg-highlight before:content-['']"
+            : "text-chrome-muted hover:bg-white/10 hover:text-chrome-foreground",
         )}
       >
         <Icon className="size-4" aria-hidden />

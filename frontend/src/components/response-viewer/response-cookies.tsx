@@ -42,7 +42,7 @@ export function ResponseCookies({ cookies }: { cookies: ParsedCookie[] }) {
           {["Name", "Value", "Attributes"].map((heading) => (
             <TableHead
               key={heading}
-              className="font-mono text-[10px] tracking-[0.14em] text-band-secondary uppercase"
+              className="text-xs font-medium text-band-secondary"
             >
               {heading}
             </TableHead>

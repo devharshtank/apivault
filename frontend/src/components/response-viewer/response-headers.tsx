@@ -13,10 +13,10 @@ export function ResponseHeaders({ headers }: { headers: StringMap }) {
     <Table className="text-band-foreground">
       <TableHeader>
         <TableRow className="border-band-border hover:bg-transparent">
-          <TableHead className="w-1/3 font-mono text-[10px] tracking-[0.14em] text-band-secondary uppercase">
+          <TableHead className="w-1/3 text-xs font-medium text-band-secondary">
             Name
           </TableHead>
-          <TableHead className="font-mono text-[10px] tracking-[0.14em] text-band-secondary uppercase">
+          <TableHead className="text-xs font-medium text-band-secondary">
             Value
           </TableHead>
           <TableHead className="w-8">

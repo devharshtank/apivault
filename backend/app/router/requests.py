@@ -6,6 +6,8 @@ from app.models.environment import Environment
 from app.services.environment_service import replace_variables
 
 from app.database import get_db
+from app.dependencies.auth import get_current_user
+from app.models.user import User
 
 from app.schemas.request import APIRequest
 from app.services.http_client import execute_request
@@ -21,11 +23,13 @@ router = APIRouter(
 @router.post("/send")
 async def send_request(
     payload: APIRequest,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     if payload.environment_id is not None:
         environment = db.query(Environment).filter(
-            Environment.id == payload.environment_id
+            Environment.id == payload.environment_id,
+            Environment.user_id == current_user.id
         ).first()
 
         if not environment:
@@ -63,7 +67,8 @@ async def send_request(
         method=payload.method,
         url=str(payload.url),
         status_code=result.get("status_code"),
-        time_ms=result.get("time_ms")
+        time_ms=result.get("time_ms"),
+        user_id=current_user.id
     )
 
     db.add(history)

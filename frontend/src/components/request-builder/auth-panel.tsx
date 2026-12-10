@@ -10,7 +10,7 @@ export function AuthPanel() {
   return (
     <div className="max-w-lg space-y-4 py-2">
       <div>
-        <p className="font-serif text-xl">Authentication is coming later</p>
+        <p className="font-display text-xl">Authentication is coming later</p>
         <p className="mt-1 text-sm text-muted-foreground">
           Until then, add an <code className="font-mono text-[13px]">Authorization</code> header on
           the Headers tab. Use an environment variable such as{" "}
@@ -19,7 +19,7 @@ export function AuthPanel() {
         </p>
       </div>
       <div className="space-y-1.5 opacity-60">
-        <Label htmlFor="auth-type" className="font-mono text-[10px] tracking-[0.14em] text-subtle uppercase">
+        <Label htmlFor="auth-type" className="text-xs font-medium text-muted-foreground">
           <Lock className="size-3" aria-hidden /> Type
         </Label>
         <Select disabled value={FUTURE_TYPES[0]}>

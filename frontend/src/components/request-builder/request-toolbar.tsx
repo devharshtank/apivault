@@ -132,7 +132,7 @@ export function RequestToolbar() {
             <SelectTrigger
               aria-label="HTTP method"
               className={cn(
-                "w-28 shrink-0 rounded-none border-0 border-r bg-muted px-3 font-mono text-sm font-semibold shadow-none focus-visible:ring-0 data-[size=default]:h-full",
+                "w-28 shrink-0 rounded-none border-0 border-r bg-muted px-3 font-display text-[17px] shadow-none focus-visible:ring-0 data-[size=default]:h-full",
                 methodTextClass(draft.method),
               )}
             >
@@ -201,15 +201,12 @@ export function RequestToolbar() {
           </KbdGroup>
           save
         </span>
-        {draft.savedId !== null ? (
-          <span className="text-muted-foreground">Editing “{draft.name}”</span>
-        ) : null}
       </p>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="font-serif text-2xl font-normal">Save request</DialogTitle>
+            <DialogTitle className="font-display text-2xl">Save request</DialogTitle>
             <DialogDescription>Choose a name and where to keep it.</DialogDescription>
           </DialogHeader>
           <form

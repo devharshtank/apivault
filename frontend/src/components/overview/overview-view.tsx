@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { MethodTag, StatusPill } from "@/components/shared/badges";
 import { EmptyState, ErrorState, SectionLabel } from "@/components/shared/states";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/features/auth/auth-context";
 import { useCollections } from "@/features/collections/hooks";
 import { useActiveEnvironment } from "@/features/environments/hooks";
 import { useHistory } from "@/features/history/hooks";
@@ -15,17 +16,19 @@ import { useSavedRequests } from "@/features/requests/hooks";
 import { useWorkspace } from "@/features/requests/workspace-context";
 import { formatMs, formatRelative } from "@/lib/utils";
 
-const RECENT = 5;
+const RECENT = 6;
 const TIMELINE = 8;
 
 export function OverviewView() {
   const router = useRouter();
   const workspace = useWorkspace();
+  const { user } = useAuth();
   const history = useHistory();
   const saved = useSavedRequests();
   const collections = useCollections();
   const { active } = useActiveEnvironment();
 
+  const name = user?.email.split("@")[0] ?? "";
   const recentSaved = [...(saved.data ?? [])].sort((a, b) => b.id - a.id).slice(0, RECENT);
   const requestCounts = new Map<number, number>();
   for (const request of saved.data ?? []) {
@@ -41,44 +44,37 @@ export function OverviewView() {
 
   return (
     <div className="min-h-0 flex-1 overflow-y-auto">
-      <div className="mx-auto max-w-5xl px-4 py-8 md:px-8">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b pb-6">
-          <div>
-            <SectionLabel>Overview</SectionLabel>
-            <h1 className="mt-1 font-serif text-4xl leading-tight md:text-5xl">
-              Test APIs. Understand them.
-              <br />
-              <span className="text-muted-foreground">Document them.</span>
-            </h1>
-          </div>
-          <Button size="lg" onClick={startRequest}>
+      <div className="mx-auto max-w-5xl px-5 py-8 md:px-10">
+        <header className="flex flex-wrap items-center justify-between gap-4 pb-8">
+          <h1 className="font-display text-5xl leading-none">Welcome back, {name}</h1>
+          <Button size="lg" onClick={startRequest} className="h-10 px-4">
             <Plus /> New request
           </Button>
         </header>
 
-        <div className="mt-8 grid gap-10 md:grid-cols-[1fr_20rem]">
-          <div className="space-y-10">
-            <Section title="Recent requests" href="/history" linkLabel="All history">
+        <div className="grid gap-12 md:grid-cols-[1fr_19rem]">
+          <div className="space-y-12">
+            <Section title="Recent requests" href="/history" linkLabel="View all history">
               {history.isPending ? (
                 <ListSkeleton />
               ) : history.error ? (
                 <ErrorState message={history.error.message} onRetry={() => void history.refetch()} />
               ) : history.data.length === 0 ? (
                 <EmptyState
-                  title="Nothing sent yet"
-                  description="Send your first request and it will show up here."
+                  title="No requests sent yet"
+                  description="Open the workspace and send one. It will be recorded here."
                 />
               ) : (
                 <ul className="divide-y">
                   {history.data.slice(0, RECENT).map((entry) => (
-                    <li key={entry.id} className="flex items-center gap-3 py-2">
+                    <li key={entry.id} className="flex items-center gap-3 py-2.5">
                       <MethodTag method={entry.method} />
                       <span className="min-w-0 flex-1 truncate font-mono text-xs" title={entry.url}>
                         {entry.url}
                       </span>
                       <StatusPill status={entry.status_code} />
-                      <span className="hidden w-16 text-right font-mono text-xs text-muted-foreground sm:block">
-                        {entry.time_ms === null ? "—" : formatMs(entry.time_ms)}
+                      <span className="hidden w-16 text-right text-sm text-muted-foreground tabular-nums sm:block">
+                        {entry.time_ms === null ? "–" : formatMs(entry.time_ms)}
                       </span>
                     </li>
                   ))}
@@ -106,7 +102,7 @@ export function OverviewView() {
                           workspace.loadSaved(request);
                           router.push("/workspace");
                         }}
-                        className="flex w-full items-center gap-3 rounded py-2 text-left hover:bg-muted/60"
+                        className="flex w-full items-center gap-3 py-2.5 text-left transition-colors hover:bg-muted/70"
                       >
                         <MethodTag method={request.method} />
                         <span className="min-w-0 flex-1 truncate text-sm">{request.name}</span>
@@ -127,39 +123,41 @@ export function OverviewView() {
                 <ErrorState message={collections.error.message} onRetry={() => void collections.refetch()} />
               ) : collections.data.length === 0 ? (
                 <EmptyState
-                  title="No collections"
+                  title="No collections yet"
                   description="Use the folder button in the sidebar to create one."
                 />
               ) : (
                 <ul className="divide-y">
-                  {collections.data.map((collection) => (
-                    <li key={collection.id} className="flex items-baseline justify-between py-2">
-                      <span className="text-sm">{collection.name}</span>
-                      <span className="font-mono text-xs text-subtle">
-                        {requestCounts.get(collection.id) ?? 0}{" "}
-                        {requestCounts.get(collection.id) === 1 ? "request" : "requests"}
-                      </span>
-                    </li>
-                  ))}
+                  {collections.data.map((collection) => {
+                    const count = requestCounts.get(collection.id) ?? 0;
+                    return (
+                      <li key={collection.id} className="flex items-baseline justify-between py-2.5">
+                        <span className="text-sm">{collection.name}</span>
+                        <span className="text-sm text-subtle">
+                          {count} {count === 1 ? "request" : "requests"}
+                        </span>
+                      </li>
+                    );
+                  })}
                 </ul>
               )}
             </Section>
           </div>
 
-          <aside className="space-y-10">
+          <aside className="space-y-12">
             <section aria-label="Active environment">
-              <SectionLabel>Active environment</SectionLabel>
+              <SectionLabel>Environment</SectionLabel>
               {active ? (
                 <div className="mt-2">
-                  <p className="font-serif text-2xl">{active.name}</p>
+                  <p className="font-display text-3xl leading-tight">{active.name}</p>
                   <p className="text-sm text-muted-foreground">
                     {Object.keys(active.variables).length} variables
                   </p>
                 </div>
               ) : (
                 <EmptyState
-                  title="None selected"
-                  description="Pick an environment in the header to substitute {{variables}}."
+                  title="No environment selected"
+                  description="Choose one in the header to replace {{variables}} when you send."
                   action={
                     <Button asChild variant="outline" size="sm">
                       <Link href="/environments">Manage environments</Link>
@@ -174,17 +172,17 @@ export function OverviewView() {
               {history.isPending ? (
                 <ListSkeleton />
               ) : history.error || history.data.length === 0 ? (
-                <p className="mt-2 text-sm text-muted-foreground">No activity yet.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Nothing sent yet.</p>
               ) : (
-                <ol className="relative mt-3 space-y-4 border-l pl-4">
+                <ol className="relative mt-3 space-y-4 border-l-2 border-primary-soft pl-4">
                   {history.data.slice(0, TIMELINE).map((entry) => (
                     <li key={entry.id} className="relative">
                       <span
                         aria-hidden
-                        className="absolute top-1.5 -left-[1.28rem] size-2 rounded-full border border-surface bg-border-strong"
+                        className="absolute top-1.5 -left-[1.4rem] size-2.5 rounded-full border-2 border-surface bg-primary"
                       />
                       <p className="text-sm">
-                        <span className="font-mono text-xs font-semibold">{entry.method}</span>{" "}
+                        <span className="font-semibold">{entry.method}</span>{" "}
                         <span className="text-muted-foreground">
                           returned {entry.status_code ?? "no response"}
                         </span>
@@ -192,7 +190,7 @@ export function OverviewView() {
                       <p className="truncate font-mono text-[11px] text-subtle" title={entry.url}>
                         {entry.url}
                       </p>
-                      <p className="text-[11px] text-subtle">{formatRelative(entry.created_at)}</p>
+                      <p className="text-xs text-subtle">{formatRelative(entry.created_at)}</p>
                     </li>
                   ))}
                 </ol>
@@ -218,14 +216,14 @@ function Section({
 }) {
   return (
     <section aria-label={title}>
-      <div className="mb-2 flex items-baseline justify-between">
+      <div className="mb-1 flex items-baseline justify-between">
         <SectionLabel>{title}</SectionLabel>
         {href ? (
           <Link
             href={href}
-            className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
+            className="text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground"
           >
-            {linkLabel} <ArrowRight className="size-3" aria-hidden />
+            {linkLabel}
           </Link>
         ) : null}
       </div>

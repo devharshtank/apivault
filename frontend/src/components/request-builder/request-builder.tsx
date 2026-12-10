@@ -15,7 +15,7 @@ type TabId = "params" | "headers" | "body" | "auth";
 
 function Count({ value }: { value: number | string }) {
   return (
-    <span className="rounded-full bg-primary-soft px-1.5 font-mono text-[10px] leading-4 text-primary-hover">
+    <span className="rounded-full bg-primary-soft px-1.5 text-[11px] leading-4 tabular-nums text-primary-hover">
       {value}
     </span>
   );
@@ -30,6 +30,14 @@ export function RequestBuilder() {
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
+      <div className="flex items-baseline gap-3">
+        <h1 className="min-w-0 truncate font-display text-3xl leading-none">
+          {draft.name || "New request"}
+        </h1>
+        <span className="shrink-0 text-sm text-subtle">
+          {draft.savedId !== null ? "Saved" : "Not saved yet"}
+        </span>
+      </div>
       <RequestToolbar />
       <VariableHints draft={draft} />
 
@@ -40,16 +48,16 @@ export function RequestBuilder() {
         className="min-h-0 flex-1 gap-3"
       >
         <TabsList variant="line" className="h-9 w-full justify-start border-b">
-          <TabsTrigger value="params" className="flex-none px-3">
+          <TabsTrigger value="params" className="flex-none px-3 data-active:text-foreground after:bg-primary">
             Params {paramCount > 0 ? <Count value={paramCount} /> : null}
           </TabsTrigger>
-          <TabsTrigger value="headers" className="flex-none px-3">
+          <TabsTrigger value="headers" className="flex-none px-3 data-active:text-foreground after:bg-primary">
             Headers {headerCount > 0 ? <Count value={headerCount} /> : null}
           </TabsTrigger>
-          <TabsTrigger value="body" className="flex-none px-3">
+          <TabsTrigger value="body" className="flex-none px-3 data-active:text-foreground after:bg-primary">
             Body {draft.bodyText.trim() ? <Count value="•" /> : null}
           </TabsTrigger>
-          <TabsTrigger value="auth" className="flex-none px-3">
+          <TabsTrigger value="auth" className="flex-none px-3 data-active:text-foreground after:bg-primary">
             Auth
           </TabsTrigger>
         </TabsList>

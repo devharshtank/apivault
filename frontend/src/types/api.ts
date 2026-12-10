@@ -79,3 +79,18 @@ export interface SendResult {
   body: unknown;
   formatted_body: string;
 }
+
+export interface User {
+  id: number;
+  email: string;
+}
+
+export interface Credentials {
+  email: string;
+  password: string;
+}
+
+export interface TokenResponse {
+  access_token: string;
+  token_type: string;
+}

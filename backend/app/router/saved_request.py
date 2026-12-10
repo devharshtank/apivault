@@ -1,4 +1,3 @@
-
 import json
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -12,6 +11,9 @@ from app.schemas.saved_request import (
     SavedRequestUpdate,
     SavedRequestResponse,
 )
+from app.dependencies.auth import get_current_user
+from app.models.user import User
+
 
 router = APIRouter(
     prefix="/api/v1/saved-requests",
@@ -37,12 +39,14 @@ def serialize_request(request):
 @router.post("/", response_model=SavedRequestResponse)
 def create_request(
     payload: SavedRequestCreate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
-    # Validate collection if provided
+    # Validate collection ownership if provided
     if payload.collection_id is not None:
         collection = db.query(Collection).filter(
-            Collection.id == payload.collection_id
+            Collection.id == payload.collection_id,
+            Collection.user_id == current_user.id
         ).first()
 
         if not collection:
@@ -59,6 +63,7 @@ def create_request(
         params=json.dumps(payload.params),
         body=json.dumps(payload.body) if payload.body is not None else None,
         collection_id=payload.collection_id,
+        user_id=current_user.id
     )
 
     db.add(new_request)
@@ -70,8 +75,13 @@ def create_request(
 
 # READ ALL
 @router.get("/", response_model=list[SavedRequestResponse])
-def get_requests(db: Session = Depends(get_db)):
-    requests = db.query(SavedRequest).order_by(
+def get_requests(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    requests = db.query(SavedRequest).filter(
+        SavedRequest.user_id == current_user.id
+    ).order_by(
         SavedRequest.id.desc()
     ).all()
 
@@ -82,10 +92,12 @@ def get_requests(db: Session = Depends(get_db)):
 @router.get("/{request_id}", response_model=SavedRequestResponse)
 def get_request(
     request_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     request = db.query(SavedRequest).filter(
-        SavedRequest.id == request_id
+        SavedRequest.id == request_id,
+        SavedRequest.user_id == current_user.id
     ).first()
 
     if not request:
@@ -102,10 +114,12 @@ def get_request(
 def update_request(
     request_id: int,
     payload: SavedRequestUpdate,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     request = db.query(SavedRequest).filter(
-        SavedRequest.id == request_id
+        SavedRequest.id == request_id,
+        SavedRequest.user_id == current_user.id
     ).first()
 
     if not request:
@@ -116,10 +130,11 @@ def update_request(
 
     updates = payload.model_dump(exclude_unset=True)
 
-    # Validate collection if it is being updated
+    # Validate collection ownership if it is being updated
     if "collection_id" in updates and updates["collection_id"] is not None:
         collection = db.query(Collection).filter(
-            Collection.id == updates["collection_id"]
+            Collection.id == updates["collection_id"],
+            Collection.user_id == current_user.id
         ).first()
 
         if not collection:
@@ -144,10 +159,12 @@ def update_request(
 @router.delete("/{request_id}")
 def delete_request(
     request_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
 ):
     request = db.query(SavedRequest).filter(
-        SavedRequest.id == request_id
+        SavedRequest.id == request_id,
+        SavedRequest.user_id == current_user.id
     ).first()
 
     if not request:

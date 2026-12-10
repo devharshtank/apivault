@@ -2,12 +2,21 @@ import { Badge } from "@/components/ui/badge";
 import { methodTextClass } from "@/lib/methods";
 import { cn, statusTone } from "@/lib/utils";
 
-export function MethodTag({ method, className }: { method: string; className?: string }) {
+export function MethodTag({
+  method,
+  onDark = false,
+  className,
+}: {
+  method: string;
+  /** Use on the cobalt frame, where the light-plane colours would not read. */
+  onDark?: boolean;
+  className?: string;
+}) {
   return (
     <span
       className={cn(
-        "inline-block w-11 shrink-0 font-mono text-[10px] font-semibold tracking-wide",
-        methodTextClass(method),
+        "inline-block w-12 shrink-0 font-mono text-[11px] font-semibold",
+        methodTextClass(method, onDark),
         className,
       )}
     >

@@ -1,4 +1,5 @@
-from sqlalchemy import Column, JSON, String, DateTime, Integer
+from sqlalchemy import Column, ForeignKey, JSON, String, DateTime, Integer
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from app.database import Base
@@ -15,4 +16,16 @@ class Environment(Base):
     created_at = Column(
         DateTime(timezone=True),
         server_default=func.now()
+    )
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    user = relationship(
+        "User",
+        back_populates="environments"
     )

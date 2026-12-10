@@ -38,3 +38,15 @@ class SavedRequest(Base):
     "Collection",
     back_populates="requests"
     )
+
+    user_id = Column(
+        Integer,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    user = relationship(
+        "User",
+        back_populates="saved_requests"
+    )

@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { AuthProvider } from "@/features/auth/auth-context";
 import { ApiError } from "@/lib/api-client";
 
 export function Providers({ children }: { children: ReactNode }) {
@@ -26,7 +27,9 @@ export function Providers({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
+      </AuthProvider>
       <Toaster theme="light" position="bottom-right" expand visibleToasts={3} />
     </QueryClientProvider>
   );

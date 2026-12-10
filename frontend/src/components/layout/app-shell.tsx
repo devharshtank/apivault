@@ -39,13 +39,17 @@ export function AppShell({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isDesktop, sidebarRef]);
 
+  // The paper plane sits inside the cobalt frame; its rounded top-left corner
+  // is the only large radius in the interface.
   const main = (
-    <main className="flex h-full min-w-0 flex-col overflow-hidden bg-surface">{children}</main>
+    <main className="flex h-full min-w-0 flex-col overflow-hidden bg-surface text-foreground [--ring:var(--primary)] max-lg:rounded-t-[14px] lg:rounded-tl-[14px]">
+      {children}
+    </main>
   );
 
   return (
     <WorkspaceProvider>
-      <div className="flex h-full flex-col">
+      <div className="flex h-full flex-col bg-chrome text-chrome-foreground [--ring:var(--highlight)]">
         <Header onOpenMenu={() => setDrawerOpen(true)} />
 
         <div className="min-h-0 flex-1">
@@ -63,7 +67,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <Sidebar />
               </ResizablePanel>
-              <ResizableHandle />
+              <ResizableHandle className="w-1 bg-transparent transition-colors hover:bg-white/25 focus-visible:bg-highlight focus-visible:ring-0" />
               <ResizablePanel id="main" minSize={480}>
                 {main}
               </ResizablePanel>
@@ -76,7 +80,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Sheet open={!isDesktop && drawerOpen} onOpenChange={setDrawerOpen}>
           <SheetContent
             side="left"
-            className="w-[min(20rem,85vw)] gap-0 p-0"
+            className="w-[min(20rem,85vw)] gap-0 border-0 bg-chrome p-0 text-chrome-foreground [--ring:var(--highlight)]"
             showCloseButton={false}
             onOpenAutoFocus={(event) => {
               event.preventDefault();
