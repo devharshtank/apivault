@@ -1,5 +1,10 @@
 from datetime import datetime
-from pydantic import BaseModel, ConfigDict
+from typing import Any
+
+from pydantic import BaseModel, ConfigDict, model_validator
+
+from app.schemas.request import BodyMode, check_body
+
 
 class SavedRequestCreate(BaseModel):
     name: str
@@ -7,19 +12,26 @@ class SavedRequestCreate(BaseModel):
     url: str
     headers: dict[str, str] = {}
     params: dict[str, str] = {}
-    body: dict | None = None
+    body_mode: BodyMode = "json"
+    body: Any | None = None
     collection_id: int | None = None
-    
+
+    @model_validator(mode="after")
+    def body_matches_mode(self):
+        check_body(self.body_mode, self.body)
+        return self
+
 
 class SavedRequestUpdate(BaseModel):
     name: str | None = None
     method: str | None = None
     url: str | None = None
-    headers: str | None = None
     headers: dict[str, str] | None = None
     params: dict[str, str] | None = None
-    body: dict | None = None
+    body_mode: BodyMode | None = None
+    body: Any | None = None
     collection_id: int | None = None
+
 
 class SavedRequestResponse(BaseModel):
     id: int
@@ -28,7 +40,8 @@ class SavedRequestResponse(BaseModel):
     url: str
     headers: dict
     params: dict
-    body: dict | None
+    body_mode: BodyMode
+    body: Any | None
     created_at: datetime
     collection_id: int | None = None
 

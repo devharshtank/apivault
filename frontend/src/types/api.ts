@@ -2,7 +2,7 @@ export const HTTP_METHODS = ["GET", "POST", "PUT", "PATCH", "DELETE"] as const;
 export type HttpMethod = (typeof HTTP_METHODS)[number];
 
 export type StringMap = Record<string, string>;
-export type JsonObject = Record<string, unknown>;
+export type BodyMode = "json" | "text" | "form";
 
 export interface Collection {
   id: number;
@@ -23,7 +23,8 @@ export interface SavedRequest {
   url: string;
   headers: StringMap;
   params: StringMap;
-  body: JsonObject | null;
+  body_mode: BodyMode;
+  body: unknown;
   created_at: string;
   collection_id: number | null;
 }
@@ -34,7 +35,8 @@ export interface SavedRequestInput {
   url: string;
   headers: StringMap;
   params: StringMap;
-  body: JsonObject | null;
+  body_mode: BodyMode;
+  body: unknown;
   collection_id: number | null;
 }
 
@@ -65,7 +67,8 @@ export interface SendPayload {
   environment_id: number | null;
   headers: StringMap;
   params: StringMap;
-  body: JsonObject | null;
+  body_mode: BodyMode;
+  body: unknown;
 }
 
 export interface SendResult {

@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models.request import SavedRequest
 from app.models.collections import Collection
+from app.schemas.request import check_body
 from app.schemas.saved_request import (
     SavedRequestCreate,
     SavedRequestUpdate,
@@ -29,7 +30,8 @@ def serialize_request(request):
         "url": request.url,
         "headers": json.loads(request.headers or "{}"),
         "params": json.loads(request.params or "{}"),
-        "body": json.loads(request.body) if request.body else None,
+        "body_mode": request.body_mode or "json",
+        "body": json.loads(request.body) if request.body is not None else None,
         "collection_id": request.collection_id,
         "created_at": request.created_at,
     }
@@ -61,6 +63,7 @@ def create_request(
         url=payload.url,
         headers=json.dumps(payload.headers),
         params=json.dumps(payload.params),
+        body_mode=payload.body_mode,
         body=json.dumps(payload.body) if payload.body is not None else None,
         collection_id=payload.collection_id,
         user_id=current_user.id
@@ -143,6 +146,18 @@ def update_request(
                 detail="Collection not found"
             )
 
+    # The body must still match its mode after this update.
+    body_mode = updates.get("body_mode") or request.body_mode or "json"
+    body = (
+        updates["body"] if "body" in updates
+        else json.loads(request.body) if request.body is not None else None
+    )
+    try:
+        check_body(body_mode, body)
+    except ValueError as error:
+        raise HTTPException(status_code=422, detail=str(error))
+    if updates.get("body_mode") is None:
+        updates.pop("body_mode", None)
     for field, value in updates.items():
         if field in {"headers", "params", "body"}:
             value = json.dumps(value) if value is not None else None

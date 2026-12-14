@@ -9,7 +9,7 @@ from app.models.request_history import RequestHistory
 from app.models.environment import Environment
 from app.models.user import User
 
-from app.database import Base, engine
+from app.database import Base, engine, add_missing_columns
 
 from app.router.requests import router as requests_router
 from app.router.saved_request import router as saved_requests_router
@@ -20,6 +20,7 @@ from app.router.auth import router as auth_router
 
 
 Base.metadata.create_all(bind=engine)
+add_missing_columns()
 
 app = FastAPI(
     title="APIVault",

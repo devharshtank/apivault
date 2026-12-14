@@ -8,7 +8,7 @@ import { KeyValueEditor } from "@/components/request-builder/key-value-editor";
 import { RequestToolbar } from "@/components/request-builder/request-toolbar";
 import { VariableHints } from "@/components/request-builder/variable-hints";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { rowsToMap } from "@/features/requests/draft";
+import { hasBody, rowsToMap } from "@/features/requests/draft";
 import { useWorkspace } from "@/features/requests/workspace-context";
 
 type TabId = "params" | "headers" | "body" | "auth";
@@ -55,7 +55,7 @@ export function RequestBuilder() {
             Headers {headerCount > 0 ? <Count value={headerCount} /> : null}
           </TabsTrigger>
           <TabsTrigger value="body" className="flex-none px-3 data-active:text-foreground after:bg-primary">
-            Body {draft.bodyText.trim() ? <Count value="•" /> : null}
+            Body {hasBody(draft) ? <Count value="•" /> : null}
           </TabsTrigger>
           <TabsTrigger value="auth" className="flex-none px-3 data-active:text-foreground after:bg-primary">
             Auth
@@ -82,9 +82,12 @@ export function RequestBuilder() {
         </TabsContent>
         <TabsContent value="body" className="min-h-72">
           <BodyEditor
+            mode={draft.bodyMode}
+            onModeChange={(bodyMode) => patchDraft({ bodyMode })}
             value={draft.bodyText}
             onChange={(bodyText) => patchDraft({ bodyText })}
-            disabledReason="The backend only accepts JSON object bodies for now."
+            formRows={draft.formRows}
+            onFormRowsChange={(formRows) => patchDraft({ formRows })}
           />
         </TabsContent>
         <TabsContent value="auth">

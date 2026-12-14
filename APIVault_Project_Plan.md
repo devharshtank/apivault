@@ -181,14 +181,14 @@ successfully.
 
 ### Phase 2 --- HTTP request engine
 
--   [ ] Define a schema for an outgoing HTTP request.
--   [ ] Support GET, POST, PUT, PATCH, and DELETE.
--   [ ] Pass query parameters and headers.
--   [ ] Support JSON request bodies.
--   [ ] Execute requests with HTTPX.
--   [ ] Return status code, response headers, response body, and elapsed
+-   [done] Define a schema for an outgoing HTTP request.
+-   [done] Support GET, POST, PUT, PATCH, and DELETE.
+-   [done] Pass query parameters and headers.
+-   [done] Support JSON request bodies.
+-   [done] Execute requests with HTTPX.
+-   [done] Return status code, response headers, response body, and elapsed
     time.
--   [ ] Handle timeouts, invalid URLs, and connection errors.
+-   [done] Handle timeouts, invalid URLs, and connection errors.
 -   [ ] Add automated tests for the request runner.
 
 **Milestone:** A request can be submitted to the backend and its
@@ -196,34 +196,35 @@ response can be inspected.
 
 ### Phase 3 --- Frontend workspace
 
--   [ ] Create the Next.js application.
--   [ ] Build the request method selector and URL input.
--   [ ] Add tabs or sections for parameters, headers, and body.
--   [ ] Add a Send button and loading state.
--   [ ] Display response status, duration, headers, and body.
--   [ ] Format JSON responses for readability.
--   [ ] Show useful error messages.
+-   [done] Create the Next.js application.
+-   [done] Build the request method selector and URL input.
+-   [done] Add tabs or sections for parameters, headers, and body.
+-   [done] Add a Send button and loading state.
+-   [done] Display response status, duration, headers, and body.
+-   [done] Format JSON responses for readability.
+-   [done] Show useful error messages.
 
 **Milestone:** A user can test an API through the browser.
 
 ### Phase 4 --- Collections and history
 
--   [ ] Create database models for collections and saved requests.
--   [ ] Add create, list, update, and delete operations.
--   [ ] Save requests into collections.
--   [ ] Load saved requests back into the workspace.
--   [ ] Store and display recent request history.
+-   [done] Create database models for collections and saved requests.
+-   [done] Add create, list, update, and delete operations.
+-   [done] Save requests into collections.
+-   [done] Load saved requests back into the workspace.
+-   [done] Store and display recent request history.
 
 **Milestone:** Users can organize and reuse requests.
 
 ### Phase 5 --- Environments and accounts
 
--   [ ] Add environment records and key-value variables.
+-   [done] Add environment records and key-value variables.
 -   [ ] Support variable substitution in URLs, headers, and bodies.
--   [ ] Add registration and login.
--   [ ] Associate collections, requests, and environments with their
+    (URLs, headers, and params work. Bodies do not yet.)
+-   [done] Add registration and login.
+-   [done] Associate collections, requests, and environments with their
     owner.
--   [ ] Enforce authorization on every user-owned resource.
+-   [done] Enforce authorization on every user-owned resource.
 
 **Milestone:** Users can securely keep their own API workspaces.
 

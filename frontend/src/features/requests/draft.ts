@@ -1,7 +1,7 @@
 import type {
+  BodyMode,
   HistoryEntry,
   HttpMethod,
-  JsonObject,
   SavedRequest,
   SavedRequestInput,
   SendPayload,
@@ -25,7 +25,11 @@ export interface RequestDraft {
   url: string;
   params: KeyValueRow[];
   headers: KeyValueRow[];
+  bodyMode: BodyMode;
+  /** Text for the json and text modes. */
   bodyText: string;
+  /** Fields for the form mode. */
+  formRows: KeyValueRow[];
 }
 
 export class DraftError extends Error {}
@@ -65,7 +69,9 @@ export function createDraft(): RequestDraft {
     url: "",
     params: [emptyRow()],
     headers: [emptyRow()],
+    bodyMode: "json",
     bodyText: "",
+    formRows: [emptyRow()],
   };
 }
 
@@ -74,6 +80,19 @@ function toMethod(value: string): HttpMethod {
   return (HTTP_METHODS as readonly string[]).includes(upper)
     ? (upper as HttpMethod)
     : "GET";
+}
+
+function bodyFieldsFromSaved(
+  saved: SavedRequest,
+): Pick<RequestDraft, "bodyMode" | "bodyText" | "formRows"> {
+  const bodyMode = saved.body_mode ?? "json";
+  const empty = { bodyMode, bodyText: "", formRows: [emptyRow()] };
+  if (saved.body === null || saved.body === undefined) return empty;
+  if (bodyMode === "form") {
+    return { ...empty, formRows: rowsFromMap(saved.body as StringMap) };
+  }
+  if (bodyMode === "text") return { ...empty, bodyText: String(saved.body) };
+  return { ...empty, bodyText: JSON.stringify(saved.body, null, 2) };
 }
 
 export function draftFromSaved(saved: SavedRequest): RequestDraft {
@@ -85,7 +104,7 @@ export function draftFromSaved(saved: SavedRequest): RequestDraft {
     url: saved.url,
     params: rowsFromMap(saved.params),
     headers: rowsFromMap(saved.headers),
-    bodyText: saved.body ? JSON.stringify(saved.body, null, 2) : "",
+    ...bodyFieldsFromSaved(saved),
   };
 }
 
@@ -94,20 +113,29 @@ export function draftFromHistory(entry: HistoryEntry): RequestDraft {
   return { ...createDraft(), method: toMethod(entry.method), url: entry.url };
 }
 
-export function parseBody(bodyText: string): JsonObject | null {
-  const text = bodyText.trim();
+export function hasBody(draft: RequestDraft): boolean {
+  return draft.bodyMode === "form"
+    ? Object.keys(rowsToMap(draft.formRows)).length > 0
+    : draft.bodyText.trim() !== "";
+}
+
+/** Returns the body to send for the draft's mode, or null when it is empty. */
+export function parseBody(draft: RequestDraft): unknown {
+  if (draft.bodyMode === "form") {
+    const fields = rowsToMap(draft.formRows);
+    return Object.keys(fields).length > 0 ? fields : null;
+  }
+  if (draft.bodyMode === "text") {
+    return draft.bodyText === "" ? null : draft.bodyText;
+  }
+  const text = draft.bodyText.trim();
   if (!text) return null;
-  let parsed: unknown;
   try {
-    parsed = JSON.parse(text);
+    return JSON.parse(text);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "invalid JSON";
     throw new DraftError(`Body is not valid JSON: ${reason}`);
   }
-  if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
-    throw new DraftError("Body must be a JSON object. The API accepts objects only.");
-  }
-  return parsed as JsonObject;
 }
 
 export function buildPayload(
@@ -122,7 +150,8 @@ export function buildPayload(
     environment_id: environmentId,
     headers: rowsToMap(draft.headers),
     params: rowsToMap(draft.params),
-    body: draft.method === "GET" ? null : parseBody(draft.bodyText),
+    body_mode: draft.bodyMode,
+    body: draft.method === "GET" ? null : parseBody(draft),
   };
 }
 
@@ -135,7 +164,8 @@ export function buildSavedInput(draft: RequestDraft): SavedRequestInput {
     url,
     headers: rowsToMap(draft.headers),
     params: rowsToMap(draft.params),
-    body: parseBody(draft.bodyText),
+    body_mode: draft.bodyMode,
+    body: parseBody(draft),
     collection_id: draft.collectionId,
   };
 }

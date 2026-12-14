@@ -21,6 +21,9 @@ class SavedRequest(Base):
 
     params = Column(Text, nullable=True)
 
+    body_mode = Column(
+        String(10), nullable=False, default="json", server_default="json"
+    )
     body = Column(Text, nullable=True)
 
     created_at = Column(
