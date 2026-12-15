@@ -189,7 +189,7 @@ successfully.
 -   [done] Return status code, response headers, response body, and elapsed
     time.
 -   [done] Handle timeouts, invalid URLs, and connection errors.
--   [ ] Add automated tests for the request runner.
+-   [done] Add automated tests for the request runner.
 
 **Milestone:** A request can be submitted to the backend and its
 response can be inspected.
@@ -219,8 +219,7 @@ response can be inspected.
 ### Phase 5 --- Environments and accounts
 
 -   [done] Add environment records and key-value variables.
--   [ ] Support variable substitution in URLs, headers, and bodies.
-    (URLs, headers, and params work. Bodies do not yet.)
+-   [done] Support variable substitution in URLs, headers, params, and bodies.
 -   [done] Add registration and login.
 -   [done] Associate collections, requests, and environments with their
     owner.
@@ -230,13 +229,14 @@ response can be inspected.
 
 ### Phase 6 --- Hardening and deployment
 
--   [ ] Validate and limit outgoing request destinations.
--   [ ] Add request timeouts and response-size limits.
--   [ ] Avoid logging secrets such as authorization headers.
--   [ ] Add tests for authorization and error cases.
--   [ ] Configure production environment variables.
+-   [done] Validate and limit outgoing request destinations.
+-   [done] Add request timeouts and response-size limits.
+-   [done] Avoid logging secrets such as authorization headers.
+-   [done] Add tests for authorization and error cases.
+-   [done] Configure production environment variables.
 -   [ ] Deploy frontend and backend.
--   [ ] Add a clear README and public demo.
+-   [done] Add a clear README.
+-   [ ] Add a public demo.
 
 **Milestone:** APIVault is usable as a public V1.
 
