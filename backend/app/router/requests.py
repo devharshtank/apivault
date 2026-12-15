@@ -3,7 +3,11 @@ from sqlalchemy.orm import Session
 
 from fastapi import HTTPException
 from app.models.environment import Environment
-from app.services.environment_service import replace_variables
+from app.services.environment_service import (
+    replace_variables,
+    replace_variables_in_data,
+)
+from app.services.redaction import redact_url
 
 from app.database import get_db
 from app.dependencies.auth import get_current_user
@@ -26,6 +30,9 @@ async def send_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    # Stored in history instead of the resolved URL, so variable values
+    # (often tokens) are never saved.
+    history_url = redact_url(payload.url)
     if payload.environment_id is not None:
         environment = db.query(Environment).filter(
             Environment.id == payload.environment_id,
@@ -38,34 +45,26 @@ async def send_request(
                 detail="Environment not found"
             )
 
-        resolved_url = replace_variables(
-            payload.url,
-            environment.variables
-        )
-
-        resolved_headers = {
-            key: replace_variables(value, environment.variables)
-            for key, value in payload.headers.items() 
-        }
-
-        resolved_params = {
-            key: replace_variables(value, environment.variables)
-            for key, value in payload.params.items()
-        }
-
+        variables = environment.variables
         payload = payload.model_copy(
-        update={
-        "url": resolved_url,
-        "headers": resolved_headers,
-        "params": resolved_params
-        }
-)
-
+            update={
+                "url": replace_variables(payload.url, variables),
+                "headers": {
+                    key: replace_variables(value, variables)
+                    for key, value in payload.headers.items()
+                },
+                "params": {
+                    key: replace_variables(value, variables)
+                    for key, value in payload.params.items()
+                },
+                "body": replace_variables_in_data(payload.body, variables),
+            }
+        )
     result = await execute_request(payload)
 
     history = RequestHistory(
         method=payload.method,
-        url=str(payload.url),
+        url=history_url[:2048],
         status_code=result.get("status_code"),
         time_ms=result.get("time_ms"),
         user_id=current_user.id
