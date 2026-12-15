@@ -1,3 +1,5 @@
+import os
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
@@ -32,6 +34,8 @@ def add_missing_columns():
     create_all() only creates missing tables, so older SQLite files need
     these columns added by hand.
     """
+    if engine.dialect.name != "sqlite":
+        return
     with engine.begin() as connection:
         columns = {
             row[1]
