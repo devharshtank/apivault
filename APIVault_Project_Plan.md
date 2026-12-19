@@ -1,11 +1,11 @@
-# APIVault --- Project Plan
+# PUSHAN --- Project Plan
 
 > A lightweight, web-based API testing and documentation workspace built
 > with Python and FastAPI.
 
 ## 1. Project overview 
  
-**APIVault** helps developers create, send, organize, and inspect HTTP
+**PUSHAN** helps developers create, send, organize, and inspect HTTP
 API requests from a browser.
 
 The first version will be a practical, publicly deployable product. It
@@ -108,7 +108,7 @@ free-tier limits before choosing a hosting provider.
 ## 5. Suggested repository structure
 
 ``` text
-apivault/
+pushan/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py
@@ -238,11 +238,11 @@ response can be inspected.
 -   [done] Add a clear README.
 -   [ ] Add a public demo.
 
-**Milestone:** APIVault is usable as a public V1.
+**Milestone:** PUSHAN is usable as a public V1.
 
 ## 8. Important security requirements
 
-APIVault sends requests to URLs supplied by users. This creates a
+PUSHAN sends requests to URLs supplied by users. This creates a
 significant **server-side request forgery (SSRF)** risk.
 
 Before public deployment:
@@ -284,7 +284,7 @@ have tested it.
 
 The first release is ready when a user can:
 
-1.  Open APIVault in a browser.
+1.  Open PUSHAN in a browser.
 2.  Enter an HTTP or HTTPS API URL.
 3.  Configure a method, query parameters, headers, and JSON body.
 4.  Send the request and inspect the response.

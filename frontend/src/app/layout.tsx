@@ -18,8 +18,15 @@ const splineMono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "APIVault",
-  description: "Test APIs. Understand them. Document them.",
+  title: "PUSHAN",
+  description:
+    "PUSHAN is a developer-friendly API testing and documentation platform that helps developers build, test, organize, and understand APIs.",
+  openGraph: {
+    title: "PUSHAN",
+    description: "Navigate every API.",
+    siteName: "PUSHAN",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

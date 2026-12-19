@@ -30,8 +30,11 @@ Base.metadata.create_all(bind=engine)
 add_missing_columns()
 
 app = FastAPI(
-    title="APIVault",
-    description="A simple API testing platform",
+    title="PUSHAN",
+    description=(
+        "PUSHAN is a developer-friendly API testing and documentation platform "
+        "that helps developers build, test, organize, and understand APIs."
+    ),
     version="1.0.0"
 )
 

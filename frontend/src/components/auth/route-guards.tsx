@@ -22,7 +22,7 @@ export function RequireAuth({ children }: { children: ReactNode }) {
   if (status === "error") {
     return (
       <div className="mx-auto flex h-full max-w-md flex-col justify-center gap-4 p-6">
-        <h1 className="font-display text-3xl">Can&apos;t reach APIVault</h1>
+        <h1 className="font-display text-3xl">Can&apos;t reach PUSHAN</h1>
         <ErrorState message={errorMessage ?? "Something went wrong."} />
         <div className="flex gap-2">
           <Button onClick={retry}>Try again</Button>

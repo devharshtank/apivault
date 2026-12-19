@@ -142,7 +142,7 @@ export function BodyEditor({
           onKeyDown={onKeyDown}
           spellCheck={false}
           aria-label={mode === "json" ? "Request body (JSON)" : "Request body (raw text)"}
-          placeholder={mode === "json" ? '{\n  "name": "APIVault"\n}' : "Plain text body"}
+          placeholder={mode === "json" ? '{\n  "name": "PUSHAN"\n}' : "Plain text body"}
           wrap="off"
           className="min-w-0 flex-1 resize-none overflow-auto bg-transparent px-3 py-2 whitespace-pre text-band-foreground caret-code-key placeholder:text-band-secondary/40 focus:outline-none"
         />

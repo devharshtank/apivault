@@ -20,7 +20,7 @@ export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
       </IconButton>
 
       <Link href="/" className="font-display text-[26px] leading-none text-chrome-foreground">
-        APIVault
+        PUSHAN
       </Link>
 
       <div className="ml-auto flex items-center gap-3">

@@ -1,6 +1,6 @@
 """Protection against server-side request forgery (SSRF).
 
-APIVault sends requests to URLs chosen by users, so every connection must be
+PUSHAN sends requests to URLs chosen by users, so every connection must be
 checked. Checking the URL text is not enough: a hostname can resolve to a
 private address, and its DNS answer can change between a check and the
 connection (DNS rebinding). So the check happens inside the network backend,

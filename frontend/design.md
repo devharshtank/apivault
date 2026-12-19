@@ -1,10 +1,10 @@
-# APIVault — Frontend Design & Engineering Brief
+# PUSHAN — Frontend Design & Engineering Brief
 
 ## 1. Product Vision
 
-Build a premium API testing workspace called **APIVault**.
+Build a premium API testing workspace called **PUSHAN**.
 
-APIVault helps developers send API requests, inspect responses, organize collections, manage environments, and understand their APIs.
+PUSHAN helps developers send API requests, inspect responses, organize collections, manage environments, and understand their APIs.
 
 The interface should feel like a carefully crafted developer instrument rather than another generic SaaS dashboard.
 
@@ -122,7 +122,7 @@ The main application should have three distinct structural regions:
 
 ```text
 ┌────────────────────────────────────────────────────────────┐
-│ APIVault     Workspace       Environment       Profile     │
+│ PUSHAN     Workspace       Environment       Profile     │
 ├──────────────┬─────────────────────────────┬───────────────┤
 │              │                             │               │
 │  Navigation  │      Request Workspace      │  Inspector    │
@@ -150,7 +150,7 @@ Create a workspace that feels like an actual working environment.
 
 Include:
 
-- APIVault wordmark.
+- PUSHAN wordmark.
 - Workspace selector.
 - Active environment selector.
 - Keyboard shortcut hint.
@@ -200,7 +200,7 @@ Use editorial section labels and subtle metadata.
 
 ## 6. API Request Builder
 
-This is the most important feature in APIVault.
+This is the most important feature in PUSHAN.
 
 It deserves a carefully designed interface.
 
@@ -320,7 +320,7 @@ Avoid oversized illustrations.
 
 ## 8. Environment Manager
 
-Environment variables are an important APIVault feature.
+Environment variables are an important PUSHAN feature.
 
 Create a dedicated environment management interface.
 
@@ -402,7 +402,7 @@ Avoid excessive motion and unnecessary bouncing effects.
 
 ## 11. Responsive Design
 
-Prioritize desktop because APIVault is a developer workspace.
+Prioritize desktop because PUSHAN is a developer workspace.
 
 Support:
 - Desktop: complete three-panel experience.
@@ -645,7 +645,7 @@ Avoid:
 - Unnecessary illustrations.
 - Decorative charts without meaningful data.
 
-**Most important:** The API request builder and response inspector must feel exceptionally well-designed. They are the heart of APIVault.
+**Most important:** The API request builder and response inspector must feel exceptionally well-designed. They are the heart of PUSHAN.
 
 Build a product developers would genuinely enjoy spending hours inside.
 

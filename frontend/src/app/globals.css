@@ -7,7 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * APIVault visual system.
+ * PUSHAN visual system.
  *
  * Cobalt frames the app (header strip and left rail). Two working planes sit
  * inside it: paper for the request, night for the response. Planes separate by

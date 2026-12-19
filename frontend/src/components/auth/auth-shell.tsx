@@ -8,7 +8,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid h-full overflow-y-auto lg:grid-cols-[5fr_6fr]">
       <aside className="hidden flex-col justify-between bg-chrome p-12 text-chrome-foreground lg:flex">
-        <p className="font-display text-4xl">APIVault</p>
+        <p className="font-display text-4xl">PUSHAN</p>
 
         <div className="space-y-8">
           <h2 className="max-w-md font-display text-5xl leading-[1.02]">
@@ -43,7 +43,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
       <main className="flex items-center justify-center bg-surface px-6 py-10">
         <div className="w-full max-w-sm">
-          <p className="mb-10 font-display text-4xl text-primary lg:hidden">APIVault</p>
+          <p className="mb-10 font-display text-4xl text-primary lg:hidden">PUSHAN</p>
           {children}
         </div>
       </main>

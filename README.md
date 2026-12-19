@@ -1,6 +1,8 @@
-# APIVault
+# PUSHAN
 
-A small web-based API client. Build an HTTP request, send it, inspect the response, save it to a collection and reuse it with environment variables.
+> Navigate every API.
+
+PUSHAN is a developer-friendly API testing and documentation platform that helps developers build, test, organize, and understand APIs. It is a small web-based API client: build an HTTP request, send it, inspect the response, save it to a collection and reuse it with environment variables.
 
 - **Backend:** Python, FastAPI, HTTPX, SQLAlchemy (SQLite by default), JWT auth
 - **Frontend:** Next.js, Tailwind CSS
@@ -52,7 +54,7 @@ uv run pytest
 
 ## Outgoing request safety
 
-APIVault sends requests to URLs that users provide, so the request runner protects the server:
+PUSHAN sends requests to URLs that users provide, so the request runner protects the server:
 
 - Only `http` and `https` URLs are allowed. Credentials inside the URL are rejected.
 - The hostname is resolved when the connection opens. The request is refused unless every resolved address is public, and the connection goes to the address that was checked. This blocks loopback, private, link-local (including cloud metadata at `169.254.169.254`) and other reserved ranges, and stops DNS rebinding.

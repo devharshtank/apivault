@@ -26,7 +26,7 @@ const COPY = {
     subtitle: "Sign in to your workspace.",
     submit: "Sign in",
     pending: "Signing in…",
-    switchPrompt: "New to APIVault?",
+    switchPrompt: "New to PUSHAN?",
     switchLabel: "Create an account",
     switchHref: "/register",
   },
