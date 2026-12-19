@@ -9,10 +9,11 @@
 /*
  * PUSHAN visual system.
  *
- * Cobalt frames the app (header strip and left rail). Two working planes sit
- * inside it: paper for the request, night for the response. Planes separate by
- * tone rather than by hairline boxes. Colour beyond that is reserved for
- * meaning: HTTP method and status class.
+ * Pushan is the Vedic guardian of roads and travellers, a sun deity who drives
+ * a golden chariot. The palette follows that: a night-indigo frame around the
+ * app, an ivory plane for the request, a deeper night plane for the response,
+ * and gold as the single marker of "you are here". Vermilion is kept for
+ * danger. Planes separate by tone rather than by hairline boxes.
  *
  * Token names map onto shadcn's semantic tokens, so shadcn components inherit
  * the palette. Where the names collide:
@@ -21,48 +22,44 @@
  */
 :root {
   color-scheme: light;
-
   /* Planes */
-  --background: #f2f3f8; /* chalk: ground */
-  --surface: #fcfcfe; /* paper: request plane */
-  --surface-muted: #eceef6;
-  --band-bg: #0e1033; /* night: response plane */
-  --band-surface: #1a1d52;
-  --band-foreground: #eef0ff;
-  --band-secondary: #a5aad6;
-  --band-border: #2a2e6b;
-
+  --background: #eeebf4; /* dusk mist: ground */
+  --surface: #fdfbf6; /* ivory: request plane */
+  --surface-muted: #f1edf6;
+  --band-bg: #0d0a26; /* deep night: response plane */
+  --band-surface: #1a1442;
+  --band-foreground: #f7f1dd;
+  --band-secondary: #b3acd9;
+  --band-border: #2c2566;
   /* Text */
-  --foreground: #14163a; /* ink */
-  --muted-foreground: #565a7d;
-  --subtle: #80849f;
-
-  /* Cobalt: frame and primary action */
-  --primary: #2430c8;
-  --primary-hover: #1b25a6;
-  --primary-soft: #e3e6fb;
+  --foreground: #1a1540; /* indigo ink */
+  --muted-foreground: #5a5478;
+  --subtle: #837d9e;
+  /* Indigo: primary action. Chrome is the darker frame around the app. */
+  --primary: #4330a6;
+  --primary-hover: #35268a;
+  --primary-soft: #e9e5f7;
   --primary-foreground: #ffffff;
-  --chrome-foreground: #ffffff;
-  --chrome-muted: #b4bbf5;
-
-  /* Lime: selection marker on the cobalt frame and search matches */
-  --highlight: #d6f25c;
-
-  --border: #dde0ee;
-  --border-strong: #c5c9de;
-
+  --chrome: #16113d;
+  --chrome-hover: #241c5c;
+  --chrome-foreground: #f7f1dd;
+  --chrome-muted: #b3acd9;
+  /* Gold: the selection marker, search matches, the sun */
+  --highlight: #e5ae35;
+  --gold-deep: #b9811a;
+  --border: #e0dbec;
+  --border-strong: #cbc4dc;
   /* Meaning: status class and state */
-  --success: #17a06b;
+  --success: #17956a;
   --info: #3d7bf0;
-  --warning: #d98e0b;
-  --danger: #c23640;
-
+  --warning: #cf8a0c;
+  --danger: #c63d2a; /* vermilion */
   /* HTTP methods as text on paper */
-  --method-get: #0e7a50;
-  --method-post: #a86400;
-  --method-put: #2c5fc4;
-  --method-patch: #7a45c7;
-  --method-delete: #b42e37;
+  --method-get: #0d7a6a;
+  --method-post: #a96a07;
+  --method-put: #3b5bc0;
+  --method-patch: #7b44c4;
+  --method-delete: #bf3a2a;
   /* Methods and status as text on cobalt or night */
   --method-get-dark: #9df0c6;
   --method-post-dark: #ffd58a;
@@ -75,11 +72,11 @@
   --status-server-dark: #ff8a90;
 
   /* Syntax on night */
-  --code-key: #b9c2ff;
-  --code-string: #8fe3b8;
-  --code-number: #ffc27a;
+  --code-key: #cbbfff;
+  --code-string: #8fe3c2;
+  --code-number: #f6c56b;
   --code-literal: #7fd0ff;
-  --code-punct: #7479b0;
+  --code-punct: #7b73b8;
 
   /* shadcn semantic tokens */
   --card: var(--surface);
@@ -102,13 +99,13 @@
   --chart-4: var(--success);
   --chart-5: var(--danger);
 
-  --sidebar: var(--primary);
+  --sidebar: var(--chrome);
   --sidebar-foreground: var(--chrome-foreground);
   --sidebar-primary: var(--highlight);
   --sidebar-primary-foreground: var(--foreground);
-  --sidebar-accent: var(--primary-hover);
+  --sidebar-accent: var(--chrome-hover);
   --sidebar-accent-foreground: var(--chrome-foreground);
-  --sidebar-border: var(--primary-hover);
+  --sidebar-border: var(--chrome-hover);
   --sidebar-ring: var(--highlight);
 }
 
@@ -122,7 +119,9 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-primary-foreground: var(--primary-foreground);
-  --color-chrome: var(--primary);
+  --color-chrome: var(--chrome);
+  --color-chrome-hover: var(--chrome-hover);
+  --color-gold-deep: var(--gold-deep);
   --color-chrome-foreground: var(--chrome-foreground);
   --color-chrome-muted: var(--chrome-muted);
   --color-highlight: var(--highlight);
@@ -184,8 +183,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: var(--font-bricolage);
-  --font-heading: var(--font-bricolage);
+  --font-sans: var(--font-figtree);
+  --font-heading: var(--font-cormorant);
   --font-mono: var(--font-spline-mono);
 
   /* Controls are small and square-ish; the one large radius is the paper
@@ -202,13 +201,27 @@
   --animate-print: print 320ms steps(10, end) both;
 }
 
-/* The one display treatment: Bricolage at a condensed width and high optical
-   size. Used for the wordmark, page titles and the status numeral. */
+/* The one display treatment: Cormorant Garamond, an old-style serif with
+   inscriptional proportions. Used for the wordmark, page titles and the status
+   numeral. Lining figures keep "200" and "118 ms" aligned. */
 @utility font-display {
-  font-family: var(--font-bricolage), system-ui, sans-serif;
-  font-variation-settings: "wdth" 80, "opsz" 72;
+  font-family: var(--font-cormorant), Georgia, serif;
   font-weight: 600;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+/* A fine scatter of stars for night surfaces. Decorative only. */
+@utility starfield {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgb(247 241 221 / 0.55), transparent),
+    radial-gradient(1px 1px at 78% 12%, rgb(247 241 221 / 0.45), transparent),
+    radial-gradient(1.5px 1.5px at 44% 38%, rgb(229 174 53 / 0.5), transparent),
+    radial-gradient(1px 1px at 88% 52%, rgb(247 241 221 / 0.4), transparent),
+    radial-gradient(1px 1px at 22% 66%, rgb(247 241 221 / 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 62% 78%, rgb(229 174 53 / 0.4), transparent),
+    radial-gradient(1px 1px at 8% 90%, rgb(247 241 221 / 0.4), transparent),
+    radial-gradient(1px 1px at 94% 86%, rgb(247 241 221 / 0.35), transparent);
+  background-size: 420px 420px;
 }
 
 @keyframes progress {
@@ -230,6 +243,86 @@
   }
 }
 
+/* ---- Landing page ---- */
+
+/* Opening overlay: only exists while the script has set .is-loading. */
+.preloader {
+  display: none;
+}
+.landing.is-loading {
+  overflow: hidden;
+}
+.landing.is-loading .preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--chrome);
+  color: var(--chrome-foreground);
+}
+
+/* Outlined type. The fill is cleared, not the colour, so currentColor still strokes. */
+@utility text-outline {
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px currentColor;
+}
+
+/* The big hero wheel has no hub, so it never merges with the gold buttons. */
+.hero-wheel .sun-hub {
+  display: none;
+}
+
+/* Button whose fill slides up on hover. Set --fill to change the colour. */
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --fill: var(--chrome-foreground);
+}
+.btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fill);
+  transform: translateY(101%);
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.btn-fill:hover::before,
+.btn-fill:focus-visible::before {
+  transform: none;
+}
+
+/* A short line that slides down, hinting at the scroll. */
+.scroll-cue {
+  position: relative;
+  display: inline-block;
+  width: 1px;
+  height: 2.5rem;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 30%, transparent);
+}
+.scroll-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--highlight);
+  animation: cue 1.8s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -247,6 +340,27 @@
     background: var(--highlight);
     color: var(--foreground);
   }
+}
+
+/* Not in a layer on purpose: it must beat utility classes such as cursor-default on menu items. */
+/* Tailwind resets buttons to the default cursor. Restore the hand on anything clickable. */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"]):not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"],
+[role="menuitem"]:not([aria-disabled="true"]),
+[role="option"]:not([aria-disabled="true"]),
+[role="combobox"]:not([aria-disabled="true"]),
+[role="switch"] {
+  cursor: pointer;
+}
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {

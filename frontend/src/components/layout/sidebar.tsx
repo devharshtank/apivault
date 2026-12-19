@@ -20,7 +20,7 @@ interface NavItem {
   icon: LucideIcon;
 }
 
-const TOP: NavItem[] = [{ label: "Overview", href: "/", icon: LayoutDashboard }];
+const TOP: NavItem[] = [{ label: "Overview", href: "/overview", icon: LayoutDashboard }];
 
 const BOTTOM: NavItem[] = [
   { label: "Request history", href: "/history", icon: History },

@@ -18,7 +18,7 @@ PUSHAN is a developer-friendly API testing and documentation platform that helps
 
 ## Run locally
 
-Requires Python 3.15 or newer, [uv](https://docs.astral.sh/uv/) and Node.js.
+Requires Python 3.13 or newer, [uv](https://docs.astral.sh/uv/) and Node.js.
 
 ```bash
 # Backend (http://localhost:8000)
@@ -32,6 +32,17 @@ npm run dev
 ```
 
 Interactive API docs are at http://localhost:8000/docs.
+
+## Deploy for free
+
+The frontend runs on Vercel, the API on Render, and the data in Neon Postgres. All three have free plans.
+
+1. **Database (Neon).** Create a project at [neon.tech](https://neon.tech) and copy the connection string. Render's own free Postgres expires after 30 days, and Render's free web services lose local files on every restart, so SQLite cannot be used there.
+2. **API (Render).** In Render choose *New > Blueprint* and select this repository and branch. It reads `render.yaml`. When asked, set `DATABASE_URL` to the Neon string. Leave `CORS_ORIGINS` empty for now. `SECRET_KEY` is generated for you.
+3. **Frontend (Vercel).** Import the repository and set the *Root Directory* to `frontend`. Add `NEXT_PUBLIC_API_URL` with the Render URL (for example `https://pushan-api.onrender.com`) and deploy. The value is read at build time, so changing it later needs a redeploy.
+4. **Connect them.** Back in Render, set `CORS_ORIGINS` to the Vercel URL with no trailing slash, then let the API redeploy.
+
+Free limits: the API sleeps after 15 minutes without traffic and takes about a minute to wake up.
 
 ## Configuration
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Menu } from "lucide-react";
+import { Wordmark } from "@/components/brand/sunmark";
 
 import { EnvironmentSelector } from "@/components/layout/environment-selector";
 import { UserMenu } from "@/components/layout/user-menu";
@@ -19,8 +20,12 @@ export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
         <Menu />
       </IconButton>
 
-      <Link href="/" className="font-display text-[26px] leading-none text-chrome-foreground">
-        PUSHAN
+      <Link
+        href="/"
+        aria-label="PUSHAN home"
+        className="rounded-sm text-chrome-foreground outline-none focus-visible:ring-2 focus-visible:ring-highlight"
+      >
+        <Wordmark className="text-[26px]" markClassName="size-7 text-chrome-foreground" />
       </Link>
 
       <div className="ml-auto flex items-center gap-3">

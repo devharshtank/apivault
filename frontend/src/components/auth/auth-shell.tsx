@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Wordmark } from "@/components/brand/sunmark";
 
 /**
  * Cobalt panel with a sample exchange on the left, the form on the right.
@@ -7,8 +8,8 @@ import type { ReactNode } from "react";
 export function AuthShell({ children }: { children: ReactNode }) {
   return (
     <div className="grid h-full overflow-y-auto lg:grid-cols-[5fr_6fr]">
-      <aside className="hidden flex-col justify-between bg-chrome p-12 text-chrome-foreground lg:flex">
-        <p className="font-display text-4xl">PUSHAN</p>
+      <aside className="starfield hidden flex-col justify-between bg-chrome p-12 text-chrome-foreground lg:flex">
+        <Wordmark className="text-4xl" markClassName="size-10" />
 
         <div className="space-y-8">
           <h2 className="max-w-md font-display text-5xl leading-[1.02]">
@@ -43,7 +44,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
 
       <main className="flex items-center justify-center bg-surface px-6 py-10">
         <div className="w-full max-w-sm">
-          <p className="mb-10 font-display text-4xl text-primary lg:hidden">PUSHAN</p>
+          <Wordmark className="mb-10 text-4xl text-primary lg:hidden" markClassName="size-9" />
           {children}
         </div>
       </main>
