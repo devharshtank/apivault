@@ -1,0 +1,22 @@
+# Render Blueprint for the PUSHAN API. The frontend is deployed separately on Vercel.
+services:
+  - type: web
+    name: pushan-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: uv sync --frozen --no-dev
+    startCommand: uv run --no-dev fastapi run app/main.py --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: SECRET_KEY
+        generateValue: true
+      # Postgres connection string, for example from Neon. Required: the free
+      # instance's disk is wiped on every restart, so SQLite would lose all data.
+      - key: DATABASE_URL
+        sync: false
+      # The frontend's public URL, with no trailing slash.
+      - key: CORS_ORIGINS
+        sync: false

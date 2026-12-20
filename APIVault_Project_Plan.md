@@ -1,11 +1,11 @@
-# APIVault --- Project Plan
+# PUSHAN --- Project Plan
 
 > A lightweight, web-based API testing and documentation workspace built
 > with Python and FastAPI.
 
 ## 1. Project overview 
  
-**APIVault** helps developers create, send, organize, and inspect HTTP
+**PUSHAN** helps developers create, send, organize, and inspect HTTP
 API requests from a browser.
 
 The first version will be a practical, publicly deployable product. It
@@ -108,7 +108,7 @@ free-tier limits before choosing a hosting provider.
 ## 5. Suggested repository structure
 
 ``` text
-apivault/
+pushan/
 ├── backend/
 │   ├── app/
 │   │   ├── main.py
@@ -181,67 +181,68 @@ successfully.
 
 ### Phase 2 --- HTTP request engine
 
--   [ ] Define a schema for an outgoing HTTP request.
--   [ ] Support GET, POST, PUT, PATCH, and DELETE.
--   [ ] Pass query parameters and headers.
--   [ ] Support JSON request bodies.
--   [ ] Execute requests with HTTPX.
--   [ ] Return status code, response headers, response body, and elapsed
+-   [done] Define a schema for an outgoing HTTP request.
+-   [done] Support GET, POST, PUT, PATCH, and DELETE.
+-   [done] Pass query parameters and headers.
+-   [done] Support JSON request bodies.
+-   [done] Execute requests with HTTPX.
+-   [done] Return status code, response headers, response body, and elapsed
     time.
--   [ ] Handle timeouts, invalid URLs, and connection errors.
--   [ ] Add automated tests for the request runner.
+-   [done] Handle timeouts, invalid URLs, and connection errors.
+-   [done] Add automated tests for the request runner.
 
 **Milestone:** A request can be submitted to the backend and its
 response can be inspected.
 
 ### Phase 3 --- Frontend workspace
 
--   [ ] Create the Next.js application.
--   [ ] Build the request method selector and URL input.
--   [ ] Add tabs or sections for parameters, headers, and body.
--   [ ] Add a Send button and loading state.
--   [ ] Display response status, duration, headers, and body.
--   [ ] Format JSON responses for readability.
--   [ ] Show useful error messages.
+-   [done] Create the Next.js application.
+-   [done] Build the request method selector and URL input.
+-   [done] Add tabs or sections for parameters, headers, and body.
+-   [done] Add a Send button and loading state.
+-   [done] Display response status, duration, headers, and body.
+-   [done] Format JSON responses for readability.
+-   [done] Show useful error messages.
 
 **Milestone:** A user can test an API through the browser.
 
 ### Phase 4 --- Collections and history
 
--   [ ] Create database models for collections and saved requests.
--   [ ] Add create, list, update, and delete operations.
--   [ ] Save requests into collections.
--   [ ] Load saved requests back into the workspace.
--   [ ] Store and display recent request history.
+-   [done] Create database models for collections and saved requests.
+-   [done] Add create, list, update, and delete operations.
+-   [done] Save requests into collections.
+-   [done] Load saved requests back into the workspace.
+-   [done] Store and display recent request history.
 
 **Milestone:** Users can organize and reuse requests.
 
 ### Phase 5 --- Environments and accounts
 
--   [ ] Add environment records and key-value variables.
--   [ ] Support variable substitution in URLs, headers, and bodies.
--   [ ] Add registration and login.
--   [ ] Associate collections, requests, and environments with their
+-   [done] Add environment records and key-value variables.
+-   [done] Support variable substitution in URLs, headers, params, and bodies.
+-   [done] Add registration and login.
+-   [done] Associate collections, requests, and environments with their
     owner.
--   [ ] Enforce authorization on every user-owned resource.
+-   [done] Enforce authorization on every user-owned resource.
 
 **Milestone:** Users can securely keep their own API workspaces.
 
 ### Phase 6 --- Hardening and deployment
 
--   [ ] Validate and limit outgoing request destinations.
--   [ ] Add request timeouts and response-size limits.
--   [ ] Avoid logging secrets such as authorization headers.
--   [ ] Add tests for authorization and error cases.
--   [ ] Configure production environment variables.
+-   [done] Validate and limit outgoing request destinations.
+-   [done] Add request timeouts and response-size limits.
+-   [done] Avoid logging secrets such as authorization headers.
+-   [done] Add tests for authorization and error cases.
+-   [done] Configure production environment variables.
 -   [ ] Deploy frontend and backend.
--   [ ] Add a clear README and public demo.
+-   [done] Add a clear README.
+-   [ ] Add a public demo.
 
-**Milestone:** APIVault is usable as a public V1.
+**Milestone:** PUSHAN is usable as a public V1.
 
 ## 8. Important security requirements
 
-APIVault sends requests to URLs supplied by users. This creates a
+PUSHAN sends requests to URLs supplied by users. This creates a
 significant **server-side request forgery (SSRF)** risk.
 
 Before public deployment:
@@ -283,7 +284,7 @@ have tested it.
 
 The first release is ready when a user can:
 
-1.  Open APIVault in a browser.
+1.  Open PUSHAN in a browser.
 2.  Enter an HTTP or HTTPS API URL.
 3.  Configure a method, query parameters, headers, and JSON body.
 4.  Send the request and inspect the response.
