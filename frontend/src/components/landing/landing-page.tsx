@@ -428,11 +428,7 @@ function Hero() {
       </h1>
 
       <div className="flex flex-wrap items-end justify-between gap-6">
-        <p className="hero-rise max-w-sm text-lg leading-relaxed text-chrome-muted">
-          Named for the Vedic guardian of roads. Build a request, send it, read what came back, and
-          keep the route.
-        </p>
-        <div className="hero-rise flex items-center gap-2">
+        <div className="hero-rise ml-auto flex items-center gap-2">
           <AuthLinks />
         </div>
       </div>
@@ -442,7 +438,7 @@ function Hero() {
 
 function Marquee() {
   return (
-    <section aria-hidden className="marquee overflow-hidden bg-highlight py-6 text-chrome md:py-8">
+    <section aria-hidden className="marquee overflow-hidden border-y border-white/10 bg-chrome py-6 text-chrome-foreground md:py-8">
       <div className="marquee-track flex w-max">
         {[0, 1].map((copy) => (
           <ul key={copy} className="flex shrink-0 items-center">
@@ -452,7 +448,7 @@ function Marquee() {
                 className="flex items-center font-display text-[clamp(4rem,12vw,11rem)] leading-none"
               >
                 <span className={index % 2 === 1 ? "text-outline" : undefined}>{method}</span>
-                <Sunmark className="mx-[0.35em] size-[0.55em] text-chrome" />
+                <Sunmark className="mx-[0.35em] size-[0.55em] text-highlight" />
               </li>
             ))}
           </ul>
@@ -475,9 +471,9 @@ function ProductShot() {
         </p>
 
         <div className="mt-14 [perspective:1400px]">
-          <div className="shot-frame overflow-hidden rounded-2xl border border-chrome/15 bg-chrome shadow-[0_50px_120px_-40px_rgba(22,17,61,0.6)]">
+          <div className="shot-frame overflow-hidden rounded-2xl border border-chrome/15 bg-chrome shadow-[0_50px_120px_-40px_rgba(27,26,48,0.6)]">
             <Image
-              src="/landing/workspace.png"
+              src="/landing/workspace-dawn.png"
               alt="The PUSHAN workspace. A collections sidebar on the left, a GET request to the base_url variable in the middle, and a 200 OK JSON response on the right."
               width={2400}
               height={1500}

@@ -10,10 +10,11 @@
  * PUSHAN visual system.
  *
  * Pushan is the Vedic guardian of roads and travellers, a sun deity who drives
- * a golden chariot. The palette follows that: a night-indigo frame around the
- * app, an ivory plane for the request, a deeper night plane for the response,
- * and gold as the single marker of "you are here". Vermilion is kept for
- * danger. Planes separate by tone rather than by hairline boxes.
+ * a golden chariot. The default palette ("Dawn") follows that: a deep umber frame
+ * around the app, an ivory plane for the request, an ember-dark plane for the
+ * response, rust for actions and saffron as the single marker of "you are
+ * here". Vermilion is kept for danger. Planes separate by tone rather than by
+ * hairline boxes. A muted indigo alternative lives under [data-theme="night"].
  *
  * Token names map onto shadcn's semantic tokens, so shadcn components inherit
  * the palette. Where the names collide:
@@ -23,61 +24,59 @@
 :root {
   color-scheme: light;
   /* Planes */
-  --background: #eeebf4; /* dusk mist: ground */
-  --surface: #fdfbf6; /* ivory: request plane */
-  --surface-muted: #f1edf6;
-  --band-bg: #0d0a26; /* deep night: response plane */
-  --band-surface: #1a1442;
-  --band-foreground: #f7f1dd;
-  --band-secondary: #b3acd9;
-  --band-border: #2c2566;
+  --background: #efe7d9; /* sand: ground */
+  --surface: #fbf7ef; /* ivory: request plane */
+  --surface-muted: #f3ecdf;
+  --band-bg: #1d1511; /* embers: response plane */
+  --band-surface: #2a1f19;
+  --band-foreground: #f4ece0;
+  --band-secondary: #b9a999;
+  --band-border: #3d2e26;
   /* Text */
-  --foreground: #1a1540; /* indigo ink */
-  --muted-foreground: #5a5478;
-  --subtle: #837d9e;
-  /* Indigo: primary action. Chrome is the darker frame around the app. */
-  --primary: #4330a6;
-  --primary-hover: #35268a;
-  --primary-soft: #e9e5f7;
+  --foreground: #2a1f19; /* umber ink */
+  --muted-foreground: #6b5c50;
+  --subtle: #928273;
+  /* Rust: primary action. Chrome is the deep umber frame around the app. */
+  --primary: #9c4a2f;
+  --primary-hover: #833b24;
+  --primary-soft: #f3e3da;
   --primary-foreground: #ffffff;
-  --chrome: #16113d;
-  --chrome-hover: #241c5c;
-  --chrome-foreground: #f7f1dd;
-  --chrome-muted: #b3acd9;
-  /* Gold: the selection marker, search matches, the sun */
-  --highlight: #e5ae35;
-  --gold-deep: #b9811a;
-  --border: #e0dbec;
-  --border-strong: #cbc4dc;
+  --chrome: #231a15;
+  --chrome-hover: #36271f;
+  --chrome-foreground: #f6eee2;
+  --chrome-muted: #bfae9d;
+  /* Saffron: the selection marker, search matches, the sun */
+  --highlight: #cf9a45;
+  --gold-deep: #9a6a24;
+  --border: #e4d9c8;
+  --border-strong: #d0c2ac;
   /* Meaning: status class and state */
-  --success: #17956a;
-  --info: #3d7bf0;
-  --warning: #cf8a0c;
-  --danger: #c63d2a; /* vermilion */
+  --success: #4f7f4a;
+  --info: #4b6aa8;
+  --warning: #b9822a;
+  --danger: #b23a32;
   /* HTTP methods as text on paper */
-  --method-get: #0d7a6a;
-  --method-post: #a96a07;
-  --method-put: #3b5bc0;
-  --method-patch: #7b44c4;
-  --method-delete: #bf3a2a;
-  /* Methods and status as text on cobalt or night */
-  --method-get-dark: #9df0c6;
-  --method-post-dark: #ffd58a;
-  --method-put-dark: #a9c4ff;
-  --method-patch-dark: #d5b8ff;
-  --method-delete-dark: #ffa8ae;
-  --status-ok-dark: #5ed6a0;
-  --status-redirect-dark: #86b2ff;
-  --status-client-dark: #ffc15e;
-  --status-server-dark: #ff8a90;
-
-  /* Syntax on night */
-  --code-key: #cbbfff;
-  --code-string: #8fe3c2;
-  --code-number: #f6c56b;
-  --code-literal: #7fd0ff;
-  --code-punct: #7b73b8;
-
+  --method-get: #4d7a52;
+  --method-post: #a8681c;
+  --method-put: #4b6aa8;
+  --method-patch: #86559a;
+  --method-delete: #b23a32;
+  /* Methods and status as text on the dark frame or the response plane */
+  --method-get-dark: #a9d4a0;
+  --method-post-dark: #ecc78a;
+  --method-put-dark: #b0c3ea;
+  --method-patch-dark: #d4b8e6;
+  --method-delete-dark: #eda49a;
+  --status-ok-dark: #8fc78a;
+  --status-redirect-dark: #8fb0d6;
+  --status-client-dark: #e3b86c;
+  --status-server-dark: #e8938a;
+  /* Syntax on the response plane */
+  --code-key: #e8c9a0;
+  --code-string: #a9c98f;
+  --code-number: #e6b66b;
+  --code-literal: #8fb8c9;
+  --code-punct: #8a7868;
   /* shadcn semantic tokens */
   --card: var(--surface);
   --card-foreground: var(--foreground);
@@ -107,6 +106,55 @@
   --sidebar-accent-foreground: var(--chrome-foreground);
   --sidebar-border: var(--chrome-hover);
   --sidebar-ring: var(--highlight);
+}
+
+/* Alternate theme: muted night indigo. Use it with <html data-theme="night">. */
+[data-theme="night"] {
+  --background: #edebe6;
+  --surface: #faf9f5;
+  --surface-muted: #f0eee9;
+  --band-bg: #12111f;
+  --band-surface: #1f1d33;
+  --band-foreground: #f1eee4;
+  --band-secondary: #a8a6bd;
+  --band-border: #2e2c46;
+  --foreground: #1d1b2e;
+  --muted-foreground: #5d5a6c;
+  --subtle: #86838f;
+  --primary: #3f3d7a;
+  --primary-hover: #333066;
+  --primary-soft: #e7e6ef;
+  --chrome: #1b1a30;
+  --chrome-hover: #2a2849;
+  --chrome-foreground: #f1eee4;
+  --chrome-muted: #a9a7bf;
+  --highlight: #c9a55c;
+  --gold-deep: #9a7a38;
+  --border: #e1ded6;
+  --border-strong: #cbc7bb;
+  --success: #2e8a68;
+  --info: #4a74c9;
+  --warning: #b9822a;
+  --danger: #b8433a;
+  --method-get: #2a7a6b;
+  --method-post: #9a6a1c;
+  --method-put: #4a62b5;
+  --method-patch: #7a56b0;
+  --method-delete: #b2433a;
+  --method-get-dark: #93d9bd;
+  --method-post-dark: #e6c98f;
+  --method-put-dark: #aebfe6;
+  --method-patch-dark: #cdb9e8;
+  --method-delete-dark: #e8a7a5;
+  --status-ok-dark: #6fc9a0;
+  --status-redirect-dark: #8fb0e6;
+  --status-client-dark: #e3bd72;
+  --status-server-dark: #e8908c;
+  --code-key: #c4bee8;
+  --code-string: #97d6b9;
+  --code-number: #e2c27e;
+  --code-literal: #8fc6e6;
+  --code-punct: #77749f;
 }
 
 @theme inline {
@@ -213,14 +261,14 @@
 /* A fine scatter of stars for night surfaces. Decorative only. */
 @utility starfield {
   background-image:
-    radial-gradient(1px 1px at 12% 18%, rgb(247 241 221 / 0.55), transparent),
-    radial-gradient(1px 1px at 78% 12%, rgb(247 241 221 / 0.45), transparent),
-    radial-gradient(1.5px 1.5px at 44% 38%, rgb(229 174 53 / 0.5), transparent),
-    radial-gradient(1px 1px at 88% 52%, rgb(247 241 221 / 0.4), transparent),
-    radial-gradient(1px 1px at 22% 66%, rgb(247 241 221 / 0.35), transparent),
-    radial-gradient(1.5px 1.5px at 62% 78%, rgb(229 174 53 / 0.4), transparent),
-    radial-gradient(1px 1px at 8% 90%, rgb(247 241 221 / 0.4), transparent),
-    radial-gradient(1px 1px at 94% 86%, rgb(247 241 221 / 0.35), transparent);
+    radial-gradient(1px 1px at 12% 18%, color-mix(in srgb, var(--chrome-foreground) 55%, transparent), transparent),
+    radial-gradient(1px 1px at 78% 12%, color-mix(in srgb, var(--chrome-foreground) 45%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 44% 38%, color-mix(in srgb, var(--highlight) 50%, transparent), transparent),
+    radial-gradient(1px 1px at 88% 52%, color-mix(in srgb, var(--chrome-foreground) 40%, transparent), transparent),
+    radial-gradient(1px 1px at 22% 66%, color-mix(in srgb, var(--chrome-foreground) 35%, transparent), transparent),
+    radial-gradient(1.5px 1.5px at 62% 78%, color-mix(in srgb, var(--highlight) 40%, transparent), transparent),
+    radial-gradient(1px 1px at 8% 90%, color-mix(in srgb, var(--chrome-foreground) 40%, transparent), transparent),
+    radial-gradient(1px 1px at 94% 86%, color-mix(in srgb, var(--chrome-foreground) 35%, transparent), transparent);
   background-size: 420px 420px;
 }
 
