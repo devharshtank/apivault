@@ -12,6 +12,7 @@ import { useGSAP } from "@gsap/react";
 import { Sunmark, Wordmark } from "@/components/brand/sunmark";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/features/auth/auth-context";
+import { GA_ID, setConsent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, DrawSVGPlugin, SplitText);
@@ -659,18 +660,24 @@ function Invitation() {
   );
 }
 
+const footerButton =
+  "rounded-sm text-chrome-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-highlight";
+
 function SiteFooter({ onTop }: { onTop: () => void }) {
   return (
     <footer className="starfield relative z-10 overflow-hidden bg-chrome px-6 pt-10 md:px-12">
       <div className="flex flex-wrap items-center justify-between gap-4 text-sm text-chrome-muted">
         <p>Navigate every API.</p>
-        <button
-          type="button"
-          onClick={onTop}
-          className="rounded-sm text-chrome-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-highlight"
-        >
-          Back to top
-        </button>
+        <div className="flex items-center gap-6">
+          {GA_ID ? (
+            <button type="button" onClick={() => setConsent(null)} className={footerButton}>
+              Cookie settings
+            </button>
+          ) : null}
+          <button type="button" onClick={onTop} className={footerButton}>
+            Back to top
+          </button>
+        </div>
       </div>
       <div className="overflow-hidden pt-6 pb-[0.04em]">
         <p

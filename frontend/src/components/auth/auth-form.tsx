@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/features/auth/auth-context";
 import { PASSWORD_MAX, validateEmail, validatePassword } from "@/features/auth/validation";
+import { trackEvent } from "@/lib/analytics";
 
 type Mode = "login" | "register";
 
@@ -77,10 +78,12 @@ export function AuthForm({ mode }: { mode: Mode }) {
       if (mode === "login") {
         // On success the route guard moves the user on to the workspace.
         await login(credentials);
+        trackEvent("login");
         setPassword("");
         return;
       }
       await register(credentials);
+      trackEvent("sign_up");
       setPassword("");
       toast.success("Account created. Sign in to continue.");
       router.push("/login");

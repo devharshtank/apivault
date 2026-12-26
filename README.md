@@ -54,7 +54,16 @@ Backend environment variables (`backend/.env`):
 | `DATABASE_URL` | no | Defaults to `sqlite:///./apivault.db`. |
 | `CORS_ORIGINS` | no | Comma-separated browser origins allowed to call the API. Defaults to the local dev server. |
 
-Frontend: see `frontend/.env.example`.
+Frontend environment variables (`frontend/.env.local`, or the Vercel project settings). All are read at build time, so changing one needs a redeploy.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | yes | Base URL of the API. |
+| `NEXT_PUBLIC_SITE_URL` | no | Public site URL for canonical links, the sitemap and share images. Defaults to the Vercel production domain. |
+| `NEXT_PUBLIC_GA_ID` | no | Google Analytics 4 measurement ID (`G-...`). Analytics is off when unset. On Vercel, set it for Production only. |
+| `GOOGLE_SITE_VERIFICATION` | no | Google Search Console token, from its "HTML tag" method. |
+
+Analytics loads only after a visitor accepts it in the cookie banner, and they can change that under "Cookie settings" in the landing page footer or the account menu. It records page views and the `sign_up` and `login` events. The app never sends it emails, request URLs, headers or bodies.
 
 ## Tests
 

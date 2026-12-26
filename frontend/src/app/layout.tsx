@@ -1,10 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import {
   Cormorant_Garamond,
   Figtree,
   Spline_Sans_Mono,
 } from "next/font/google";
+
+import { Analytics } from "@/components/analytics";
 import { Providers } from "@/components/providers";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Figtree for the interface, Cormorant Garamond for display type, and a monospace
@@ -26,16 +29,22 @@ const splineMono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "PUSHAN",
-  description:
-    "PUSHAN is a developer-friendly API testing and documentation platform that helps developers build, test, organize, and understand APIs.",
-  openGraph: {
-    title: "PUSHAN",
-    description: "Navigate every API.",
-    siteName: "PUSHAN",
-    type: "website",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "PUSHAN: online API client for testing REST APIs",
+    template: "%s | PUSHAN",
   },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  // "./" resolves to the path of the page being rendered.
+  alternates: { canonical: "./" },
+  // No title or description here, so each page's own values are used.
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US", url: "./" },
+  twitter: { card: "summary_large_image" },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
 };
+
+export const viewport: Viewport = { themeColor: "#231a15" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -45,6 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="h-full overflow-hidden">
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   );

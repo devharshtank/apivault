@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 
 import { AuthForm } from "@/components/auth/auth-form";
 
-export const metadata: Metadata = { title: "Sign in - PUSHAN" };
+export const metadata: Metadata = {
+  title: "Sign in",
+  description:
+    "Sign in to PUSHAN to open your saved API requests, collections, environments and request history.",
+};
 
 export default function LoginPage() {
   return <AuthForm mode="login" />;

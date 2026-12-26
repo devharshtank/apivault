@@ -1,6 +1,6 @@
 "use client";
 
-import { LogOut } from "lucide-react";
+import { Cookie, LogOut } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/features/auth/auth-context";
+import { GA_ID, setConsent } from "@/lib/analytics";
 
 export function UserMenu() {
   const { user, logout } = useAuth();
@@ -35,6 +36,11 @@ export function UserMenu() {
           </span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
+        {GA_ID ? (
+          <DropdownMenuItem onSelect={() => setConsent(null)}>
+            <Cookie /> Cookie settings
+          </DropdownMenuItem>
+        ) : null}
         <DropdownMenuItem
           onSelect={() => {
             logout();
