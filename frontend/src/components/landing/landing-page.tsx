@@ -349,11 +349,19 @@ function Preloader() {
   );
 }
 
-function AuthLinks({ tone = "dark" }: { tone?: "dark" | "light" }) {
+/** `compact` fits the header on phones: a smaller button, and no "Sign in" (the hero has it). */
+function AuthLinks({
+  tone = "dark",
+  compact = false,
+}: {
+  tone?: "dark" | "light";
+  compact?: boolean;
+}) {
   const { status } = useAuth();
+  const primaryButton = cn(goldButton, compact && "max-sm:h-10 max-sm:px-3 max-sm:text-sm");
   if (status === "authenticated") {
     return (
-      <Button asChild className={goldButton}>
+      <Button asChild className={primaryButton}>
         <Link href="/workspace">Open workspace</Link>
       </Button>
     );
@@ -368,11 +376,12 @@ function AuthLinks({ tone = "dark" }: { tone?: "dark" | "light" }) {
           tone === "dark"
             ? "text-chrome-foreground hover:bg-white/10 hover:text-chrome-foreground"
             : "text-foreground hover:bg-primary-soft hover:text-foreground",
+          compact && "max-sm:hidden",
         )}
       >
         <Link href="/login">Sign in</Link>
       </Button>
-      <Button asChild className={goldButton}>
+      <Button asChild className={primaryButton}>
         <Link href="/register">Create account</Link>
       </Button>
     </>
@@ -381,13 +390,13 @@ function AuthLinks({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
 function LandingHeader() {
   return (
-    <header className="landing-header sticky top-0 z-40 flex h-16 items-center gap-6 border-b border-white/10 bg-chrome px-6 md:px-12">
+    <header className="landing-header sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-white/10 bg-chrome px-6 sm:gap-6 md:px-12">
       <Link
         href="/"
         aria-label="PUSHAN home"
         className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-highlight"
       >
-        <Wordmark className="text-[28px]" markClassName="size-8" />
+        <Wordmark className="text-2xl sm:text-[28px]" markClassName="size-7 sm:size-8" />
       </Link>
       <nav aria-label="Page sections" className="ml-6 hidden items-center gap-6 text-sm md:flex">
         <a className="text-chrome-muted hover:text-chrome-foreground" href="#how">
@@ -395,7 +404,7 @@ function LandingHeader() {
         </a>
       </nav>
       <div className="ml-auto flex items-center gap-1">
-        <AuthLinks />
+        <AuthLinks compact />
       </div>
     </header>
   );
