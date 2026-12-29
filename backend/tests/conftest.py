@@ -2,8 +2,11 @@ import os
 import tempfile
 
 # Must be set before the app is imported, because the engine is created on import.
-_db_dir = tempfile.mkdtemp()
-os.environ["DATABASE_URL"] = f"sqlite:///{_db_dir}/test.db"
+# Every test empties the database, so a separate variable is used to choose
+# another one. DATABASE_URL may point at real data.
+os.environ["DATABASE_URL"] = (
+    os.getenv("TEST_DATABASE_URL") or f"sqlite:///{tempfile.mkdtemp()}/test.db"
+)
 os.environ["SECRET_KEY"] = "test-secret-key-not-for-production"
 os.environ["ENCRYPTION_KEY"] = "test-encryption-key-not-for-production"
 
