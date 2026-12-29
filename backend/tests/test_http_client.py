@@ -221,6 +221,60 @@ def test_authorization_is_kept_on_same_host_redirect():
     assert seen == ["Bearer secret", "Bearer secret"]
 
 
+SECRET_HEADERS = {
+    "Authorization": "Bearer secret",
+    "Cookie": "session=secret",
+    "X-API-Key": "secret",
+    "X-Custom": "secret",
+}
+
+
+@pytest.mark.parametrize(
+    "start,target,kept",
+    [
+        ("https://api.example.com/a", "https://other.example.org/b", False),
+        ("https://api.example.com/a", "http://api.example.com/b", False),
+        ("https://api.example.com/a", "https://api.example.com:8443/b", False),
+        ("http://api.example.com:8080/a", "https://api.example.com/b", False),
+        ("https://api.example.com/a", "https://api.example.com:443/b", True),
+        ("http://api.example.com/a", "https://api.example.com/b", True),
+    ],
+)
+def test_secret_headers_only_follow_redirects_to_the_same_server(start, target, kept):
+    seen = []
+
+    def handler(request):
+        seen.append(request.headers)
+        if len(seen) == 1:
+            return httpx.Response(302, headers={"location": target})
+        return httpx.Response(200)
+
+    run(make(url=start, headers={**SECRET_HEADERS, "Accept": "text/csv"}), handler)
+    for name, value in SECRET_HEADERS.items():
+        assert seen[0][name] == value
+        assert seen[1].get(name) == (value if kept else None)
+    assert seen[1]["accept"] == "text/csv"
+
+
+def test_dropped_headers_do_not_return_when_a_redirect_comes_back():
+    seen = []
+
+    def handler(request):
+        seen.append((request.url.host, request.headers.get("x-api-key")))
+        if len(seen) == 1:
+            return httpx.Response(302, headers={"location": "https://other.example.org/x"})
+        if len(seen) == 2:
+            return httpx.Response(302, headers={"location": "https://api.example.com/y"})
+        return httpx.Response(200)
+
+    run(make(headers={"X-API-Key": "secret"}), handler)
+    assert seen == [
+        ("api.example.com", "secret"),
+        ("other.example.org", None),
+        ("api.example.com", None),
+    ]
+
+
 def test_303_changes_post_to_get_and_drops_body():
     seen = []
 

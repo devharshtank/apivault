@@ -19,6 +19,15 @@ MAX_REDIRECTS = 5
 TOTAL_TIMEOUT_SECONDS = 30
 TIMEOUT = httpx.Timeout(connect=5.0, read=15.0, write=10.0, pool=5.0)
 REDIRECT_CODES = (301, 302, 303, 307, 308)
+# The only user headers still sent when a redirect leaves the original server.
+# Any other header may carry a key, whatever its name is.
+HEADERS_SAFE_FOR_OTHER_SERVERS = (
+    "accept",
+    "accept-encoding",
+    "accept-language",
+    "content-type",
+    "user-agent",
+)
 
 
 def build_body_kwargs(api_request: APIRequest, headers: dict) -> dict:
@@ -46,6 +55,19 @@ def build_body_kwargs(api_request: APIRequest, headers: dict) -> dict:
             detail="The request body is larger than 1 MB.",
         )
     return kwargs
+
+
+def is_same_server(current: httpx.URL, target: httpx.URL) -> bool:
+    """True when headers meant for `current` may also be sent to `target`.
+
+    The port is None when it is the default for the scheme.
+    """
+    if current.host != target.host:
+        return False
+    if (current.scheme, target.scheme) == ("http", "https"):
+        # The usual upgrade to HTTPS, which is only safer than the first request.
+        return current.port is None and target.port is None
+    return current.scheme == target.scheme and current.port == target.port
 
 
 async def read_limited(response: httpx.Response) -> bytes:
@@ -90,12 +112,11 @@ async def send_with_redirects(client: httpx.AsyncClient, api_request: APIRequest
 
         url = urljoin(str(request.url), location)
         params = {}  # the redirect target already carries its own query string
-        origin_changed = httpx.URL(url).host != request.url.host
-        if origin_changed:
+        if not is_same_server(request.url, httpx.URL(url)):
             headers = {
                 k: v
                 for k, v in headers.items()
-                if k.lower() not in ("authorization", "cookie", "proxy-authorization")
+                if k.lower() in HEADERS_SAFE_FOR_OTHER_SERVERS
             }
         if response.status_code == 303 or (
             response.status_code in (301, 302) and method == "POST"
