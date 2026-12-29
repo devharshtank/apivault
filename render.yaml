@@ -17,6 +17,10 @@ services:
       # the Render dashboard to a safe place: if it is lost, saved secrets are too.
       - key: ENCRYPTION_KEY
         generateValue: true
+      # Render's proxy (Cloudflare) puts the visitor's address in this header. It is
+      # used to limit sign-ups per visitor.
+      - key: CLIENT_IP_HEADER
+        value: CF-Connecting-IP
       # Postgres connection string, for example from Neon. Required: the free
       # instance's disk is wiped on every restart, so SQLite would lose all data.
       - key: DATABASE_URL

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
@@ -11,6 +11,11 @@ from app.services.auth_service import (
     hash_password,
     verify_password,
     create_access_token
+)
+from app.services.rate_limit import (
+    client_address,
+    login_limiter,
+    register_limiter
 )
 from app.schemas.auth import TokenResponse
 from app.dependencies.auth import get_current_user
@@ -29,6 +34,7 @@ router = APIRouter(
 )
 def register_user(
     payload: UserRegister,
+    request: Request,
     db: Session = Depends(get_db)
 ):
     # Check if email already exists
@@ -41,6 +47,8 @@ def register_user(
             status_code=status.HTTP_409_CONFLICT,
             detail="Email already registered"
         )
+
+    register_limiter.hit(client_address(request))
 
     # Hash the password
     hashed_password = hash_password(payload.password)
@@ -70,6 +78,12 @@ def login_user(
     payload:UserRegister,
     db: Session = Depends(get_db)):
 
+    # Counted before the password check, so that parallel guesses cannot slip
+    # past the limit. A correct password clears the count. The email is used
+    # exactly as given, as in the query below: "A@x.com" and "a@x.com" can be two
+    # accounts, and logging in to one must not clear the count of the other.
+    login_limiter.hit(payload.email)
+
     user = db.query(User).filter(
         User.email == payload.email
     ).first()
@@ -83,6 +97,7 @@ def login_user(
         detail="Invaild Email or Password"
         )
     
+    login_limiter.clear(payload.email)
     access_token = create_access_token(user.id)
 
     return {

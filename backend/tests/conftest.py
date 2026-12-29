@@ -12,12 +12,15 @@ from fastapi.testclient import TestClient
 
 from app.database import Base, engine
 from app.main import app
+from app.services.rate_limit import login_limiter, register_limiter, send_limiter
 
 
 @pytest.fixture()
 def client():
     Base.metadata.drop_all(bind=engine)
     Base.metadata.create_all(bind=engine)
+    for limiter in (login_limiter, register_limiter, send_limiter):
+        limiter.reset()
     with TestClient(app) as test_client:
         yield test_client
 

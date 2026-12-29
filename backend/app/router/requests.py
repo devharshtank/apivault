@@ -7,6 +7,7 @@ from app.services.environment_service import (
     replace_variables,
     replace_variables_in_data,
 )
+from app.services.rate_limit import send_limiter
 from app.services.redaction import redact_url
 
 from app.database import get_db
@@ -30,6 +31,8 @@ async def send_request(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
+    send_limiter.hit(str(current_user.id))
+
     # Stored in history instead of the resolved URL, so variable values
     # (often tokens) are never saved.
     history_url = redact_url(payload.url)
