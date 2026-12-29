@@ -1,10 +1,12 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict
 
+from app.schemas.limits import Description, Name
+
 
 class CollectionCreate(BaseModel):
-    name: str
-    description: str | None = None
+    name: Name
+    description: Description | None = None
 
 
 class CollectionResponse(BaseModel):

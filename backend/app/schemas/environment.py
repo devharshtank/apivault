@@ -1,12 +1,14 @@
 from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.schemas.limits import Name
+
 class EnvironmentCreate(BaseModel):
-    name: str
+    name: Name
     variables: dict[str,str] = Field(default_factory=dict)
 
 class EnvironmentUpdate(BaseModel):
-    name: str | None = None
+    name: Name | None = None
     variables: dict[str, str] | None = None
 
 class EnvironmentResponse(BaseModel):

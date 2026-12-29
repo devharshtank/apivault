@@ -3,13 +3,14 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, model_validator
 
+from app.schemas.limits import Method, Name, Url
 from app.schemas.request import BodyMode, check_body
 
 
 class SavedRequestCreate(BaseModel):
-    name: str
-    method: str
-    url: str
+    name: Name
+    method: Method
+    url: Url
     headers: dict[str, str] = {}
     params: dict[str, str] = {}
     body_mode: BodyMode = "json"
@@ -23,9 +24,9 @@ class SavedRequestCreate(BaseModel):
 
 
 class SavedRequestUpdate(BaseModel):
-    name: str | None = None
-    method: str | None = None
-    url: str | None = None
+    name: Name | None = None
+    method: Method | None = None
+    url: Url | None = None
     headers: dict[str, str] | None = None
     params: dict[str, str] | None = None
     body_mode: BodyMode | None = None
