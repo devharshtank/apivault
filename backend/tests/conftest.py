@@ -5,6 +5,7 @@ import tempfile
 _db_dir = tempfile.mkdtemp()
 os.environ["DATABASE_URL"] = f"sqlite:///{_db_dir}/test.db"
 os.environ["SECRET_KEY"] = "test-secret-key-not-for-production"
+os.environ["ENCRYPTION_KEY"] = "test-encryption-key-not-for-production"
 
 import pytest
 from fastapi.testclient import TestClient

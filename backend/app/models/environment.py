@@ -1,8 +1,9 @@
-from sqlalchemy import Column, ForeignKey, JSON, String, DateTime, Integer
+from sqlalchemy import Column, ForeignKey, String, DateTime, Integer
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from app.database import Base
+from app.services.encryption import EncryptedJSON
 
 class Environment(Base):
     __tablename__ = "environment"
@@ -11,7 +12,7 @@ class Environment(Base):
 
     name = Column(String(100), nullable=False)
 
-    variables = Column(JSON, nullable=False, default=dict)
+    variables = Column(EncryptedJSON, nullable=False, default=dict)
 
     created_at = Column(
         DateTime(timezone=True),

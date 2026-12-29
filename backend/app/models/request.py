@@ -1,9 +1,10 @@
-from sqlalchemy import Column, Integer, String, Text, DateTime
+from sqlalchemy import Column, Integer, String, DateTime
 from sqlalchemy.sql import func
 from sqlalchemy import ForeignKey
 from sqlalchemy.orm import relationship
 
 from app.database import Base
+from app.services.encryption import EncryptedText
 
 
 class SavedRequest(Base):
@@ -17,14 +18,14 @@ class SavedRequest(Base):
 
     url = Column(String(2048), nullable=False)
 
-    headers = Column(Text, nullable=True)
+    headers = Column(EncryptedText, nullable=True)
 
-    params = Column(Text, nullable=True)
+    params = Column(EncryptedText, nullable=True)
 
     body_mode = Column(
         String(10), nullable=False, default="json", server_default="json"
     )
-    body = Column(Text, nullable=True)
+    body = Column(EncryptedText, nullable=True)
 
     created_at = Column(
         DateTime(timezone=True),

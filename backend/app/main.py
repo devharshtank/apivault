@@ -13,6 +13,7 @@ from app.models.environment import Environment
 from app.models.user import User
 
 from app.database import Base, engine, add_missing_columns
+from app.services.encrypt_existing import encrypt_existing_rows
 
 from app.router.requests import router as requests_router
 from app.router.saved_request import router as saved_requests_router
@@ -28,6 +29,7 @@ logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("httpcore").setLevel(logging.WARNING)
 Base.metadata.create_all(bind=engine)
 add_missing_columns()
+encrypt_existing_rows()
 
 app = FastAPI(
     title="PUSHAN",

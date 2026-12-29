@@ -13,6 +13,10 @@ services:
         value: 3.13.5
       - key: SECRET_KEY
         generateValue: true
+      # Encrypts the secrets that users save. After the first deploy, copy it from
+      # the Render dashboard to a safe place: if it is lost, saved secrets are too.
+      - key: ENCRYPTION_KEY
+        generateValue: true
       # Postgres connection string, for example from Neon. Required: the free
       # instance's disk is wiped on every restart, so SQLite would lose all data.
       - key: DATABASE_URL
